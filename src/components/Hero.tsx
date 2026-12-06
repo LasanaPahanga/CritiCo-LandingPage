@@ -106,7 +106,13 @@ export const Hero = () => {
           transition={{ delay: 0.6, duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
           className="text-[42px] md:text-[62px] font-medium leading-[1.2] text-center max-w-[900px] mb-8 tracking-[-0.02em] text-white"
         >
-          <h1 className="flex flex-col items-center gap-1">
+          <h1>
+            {/* One readable sentence for search engines and screen readers;
+                the animated version below is presentational only. */}
+            <span className="sr-only">
+              Build the Custom Software, AI Systems and Automation Tools That Scale Your Business
+            </span>
+            <span aria-hidden="true" className="flex flex-col items-center gap-1">
             <span>Build the</span>
             {/* Rotating phrase — overflow-hidden clips the spring enter/exit animation */}
             <span className="overflow-hidden flex items-center justify-center h-[1.25em]">
@@ -122,6 +128,7 @@ export const Hero = () => {
               />
             </span>
             <span>That Scales Your Business</span>
+            </span>
           </h1>
         </motion.div>
 

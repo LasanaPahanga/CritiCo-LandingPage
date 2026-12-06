@@ -6,7 +6,12 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineConfig({
   base: '/',
   plugins: [
-    preact(),
+    preact({
+      prerender: {
+        enabled: true,
+        renderTarget: '#app',
+      },
+    }),
     tailwindcss(),
   ],
   resolve: {
