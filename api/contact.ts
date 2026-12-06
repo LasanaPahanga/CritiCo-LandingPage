@@ -2,7 +2,6 @@ import { Resend } from "resend";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { readFields } from "./_body.js";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
 
 const TEAM_EMAIL = process.env.TEAM_EMAIL ?? "hello@critico.live";
 const FROM_ADDRESS = "CritiCo <noreply@critico.live>";
@@ -40,6 +39,14 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
   const safeCompany = clean(company) || "Not given";
   const safeTimeline = clean(timeline) || "Not given";
   const safeMessage = message.trim().replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, "<br>");
+
+  // The key is read per request, so a missing key answers 503 instead of crashing the function
+  if (!process.env.RESEND_API_KEY) {
+    res.writeHead(503);
+    res.end(JSON.stringify({ error: "Email is not configured yet. Please write to hello@critico.live." }));
+    return;
+  }
+  const resend = new Resend(process.env.RESEND_API_KEY);
 
   // Notify team
   const { error: teamError } = await resend.emails.send({
