@@ -1,25 +1,11 @@
 import { Resend } from "resend";
 import type { IncomingMessage, ServerResponse } from "node:http";
+import { readFields } from "./_body.js";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
 const TEAM_EMAIL = process.env.TEAM_EMAIL ?? "hello@critico.live";
 const FROM_ADDRESS = "CritiCo <noreply@critico.live>";
-
-function readBody(req: IncomingMessage): Promise<string> {
-  return new Promise((resolve, reject) => {
-    let body = "";
-    req.on("data", (chunk) => (body += chunk));
-    req.on("end", () => resolve(body));
-    req.on("error", reject);
-  });
-}
-
-type ContactPayload = {
-  name: string;
-  email: string;
-  message: string;
-};
 
 export default async function handler(req: IncomingMessage, res: ServerResponse) {
   res.setHeader("Access-Control-Allow-Origin", "*");
@@ -37,10 +23,9 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
     return;
   }
 
-  let name: string, email: string, message: string;
+  let name: string, email: string, message: string, company: string, timeline: string;
   try {
-    const body = await readBody(req);
-    ({ name, email, message } = JSON.parse(body) as ContactPayload);
+    ({ name = "", email = "", message = "", company = "", timeline = "" } = await readFields(req));
     if (!name?.trim()) throw new Error("Name required");
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error("Invalid email");
     if (!message?.trim()) throw new Error("Message required");
@@ -50,7 +35,10 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
     return;
   }
 
-  const safeName = name.trim().replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const clean = (v: string) => v.trim().replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const safeName = clean(name);
+  const safeCompany = clean(company) || "Not given";
+  const safeTimeline = clean(timeline) || "Not given";
   const safeMessage = message.trim().replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, "<br>");
 
   // Notify team
@@ -66,6 +54,8 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
   <table style="width:100%;border-collapse:collapse;">
     <tr><td style="padding:8px 0;color:#858b94;width:80px;">Name</td><td style="color:#ffffff;">${safeName}</td></tr>
     <tr><td style="padding:8px 0;color:#858b94;">Email</td><td><a href="mailto:${email}" style="color:#60a5fa;">${email}</a></td></tr>
+    <tr><td style="padding:8px 0;color:#858b94;">Company</td><td style="color:#ffffff;">${safeCompany}</td></tr>
+    <tr><td style="padding:8px 0;color:#858b94;">Start</td><td style="color:#ffffff;">${safeTimeline}</td></tr>
   </table>
   <hr style="border:none;border-top:1px solid #1c1f26;margin:24px 0;" />
   <p style="color:#858b94;margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:0.2em;">Message</p>

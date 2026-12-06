@@ -26,3 +26,7 @@ Thumbs.db
 *.log
 npm-debug.log*
 .vercel
+
+# taste-skill working files
+.taste-skill/
+shots/

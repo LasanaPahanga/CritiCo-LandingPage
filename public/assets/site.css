@@ -1,0 +1,55 @@
+/* CritiCo page CSS: only what sits inside a visual or the kit leaves to the page (references/system.md) */
+
+/* the client's logo in the nav and the footer: the SVG in currentColor */
+.nav__logo .logo { display: block; height: 32px; width: auto; }
+.footer__mark .logo { display: block; height: 48px; width: auto; }
+@media (max-width: 639px) { .nav__logo .logo { height: 28px; } .footer__mark .logo { height: 36px; } }
+
+/* the hero frame's lit ground: espresso at the top, an orange glow rising from the foot (the reference look) */
+.hero--centred .hero__window {
+  background:
+    radial-gradient(70% 90% at 50% 112%, #ffc9a3 0%, #ff7a2e 24%, #e8500e 38%, rgb(122 35 6 / .9) 58%, transparent 80%),
+    radial-gradient(60% 60% at 85% 0%, #3a1a0b 0%, transparent 70%),
+    linear-gradient(#140a05, #2a1309 55%, #7a2306);
+}
+
+/* card groups: one panel height each */
+#services .panel, #work .panel { --p-h: 336px; }
+#process .panel { --p-h: 300px; }
+@media (min-width: 1024px) and (max-width: 1279px) { #services .panel, #work .panel { --p-h: 240px; } }
+/* the three steps stack (640 to 1023) or wrap two-up (1024 to 1279): two screens there */
+@media (min-width: 640px) and (max-width: 1279px) { #process { --h: 2; } }
+@media (max-width: 639px) {
+  #services .panel, #work .panel { --p-h: 200px; }
+  #process .panel { --p-h: 280px; }
+}
+
+/* the tool mosaic (kit icons) under the heading */
+.tools { margin-top: var(--s-7); }
+@media (min-width: 1024px) { .tools.ic-grid--cols-4 { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
+/* a phone: four across, the icon over its name, so the sixteen tools fit one screen */
+@media (max-width: 639px) {
+  .tools.ic-grid--cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .tools .ic-cell { padding: var(--s-4) var(--s-2); gap: var(--s-2); justify-items: center; text-align: center; }
+  .tools .ic-tile { --tile: 48px; }
+  .tools .ic-cell__name { font-size: 13px; }
+  .tools .ic-cell__meta { display: none; }
+}
+/* a phone keeps the reporting chart's bars and drops its axis, which would sit in the panel's fade */
+@media (max-width: 639px) { #work .ui-stat__axis { display: none; } }
+
+/* the start section's frame: what happens after a request, on the lit ground */
+.start__frame { height: 340px; }
+@media (max-width: 639px) { .start__frame { height: 420px; } }
+
+/* the privacy page: a reading column beside its contents, as tall as the text */
+main > section.legal { height: auto; min-height: 100svh; }
+.legal__toc { position: sticky; top: calc(var(--nav) + var(--s-6)); display: grid; gap: var(--s-1); align-content: start; }
+.legal__toc a { padding-block: var(--s-2); color: var(--muted); text-decoration: none; }
+.legal__toc a:hover { color: var(--ink); }
+.legal__head { padding-bottom: var(--s-7); margin-bottom: var(--s-7); border-bottom: 1px solid var(--line); display: grid; gap: var(--s-3); }
+.legal__body > section { display: grid; gap: var(--s-4); margin-bottom: var(--s-8); scroll-margin-top: calc(var(--nav) + var(--s-6)); }
+.legal__body h2 { font-size: var(--t-h3); }
+.legal__body ul { margin: 0; padding-left: var(--s-5); display: grid; gap: var(--s-2); }
+.legal__body code { font-family: var(--font-mono); font-size: .9em; padding: 2px 6px; border-radius: var(--r-sm); background: var(--surface); }
+@media (max-width: 1023px) { .legal__toc { display: none; } .legal__body { grid-column: 1 / -1; } }

@@ -1,43 +1,391 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="software" data-radius="soft" data-ground="sand" data-buttons="pill" data-motion>
   <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/assets/favicon.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MH9JSWXEY0"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-MH9JSWXEY0');
-    </script>
-
-    <!-- Shared SEO. Title, description, canonical, og:url/title/description and
-         JSON-LD are set per page at build time from src/seo.ts. -->
-    <title>CritiCo</title>
-    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-    <meta name="author" content="CritiCo" />
-    <meta name="theme-color" content="#f6f7f9" />
-    <link rel="apple-touch-icon" href="/assets/favicon.png" />
-
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://www.critico.live/assets/og-image.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="CritiCo: custom software and AI engineering" />
-    <meta property="og:site_name" content="CritiCo" />
-    <meta property="og:locale" content="en_US" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://www.critico.live/assets/og-image.png" />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!--partial:head-->
+<!--seo-->
+    <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+    <link rel="modulepreload" href="/assets/moments/moments.js" vite-ignore>
+    <link rel="modulepreload" href="/assets/moments/lib.js" vite-ignore>
+    <link rel="modulepreload" href="/assets/moments/cursor-spotlight/moment.js" vite-ignore>
+    <link rel="modulepreload" href="/assets/moments/line-carries-colour/moment.js" vite-ignore>
   </head>
+  <!-- type: software (an engineering studio selling custom software and AI work)
+       deal: hero centred, nav nav-mega on nav--tone, close close-type, footer footer-dark, rhythm dark-band,
+             buttons pill, mark: the client's own logo, grounds: none (the dealt bg-field and bg-dots set their own min-height and broke the tablet screen grid).
+             Palette through start.mjs brand: the client's reference look (cream ground, espresso ink, orange).
+       moments: cursor-spotlight on the hero frame (the light follows the pointer over the sprint board),
+                line-carries-colour on #process (the page turns to the dark band along one accent line as the steps arrive). -->
   <body>
-    <div id="app"></div>
-    <script prerender type="module" src="/src/main.tsx"></script>
+<!--partial:nav-->
+<main id="top">
+  <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__c">
+        <a class="pill" href="#process"><span>Engineering studio in Moratuwa</span><span class="muted">See how we work</span></a>
+        <h1 id="hero-h">Software and AI for growing teams</h1>
+        <p class="hero__lead">We design and build web apps, AI agents and automation around how your business runs. You test a working build every two weeks and own all of the code.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="#start">Start a project<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="#work">See our work</a>
+        </div>
+      </div>
+      <div class="hero__window" data-moment="cursor-spotlight" data-moment-opts='{"rest": [0.72, 0.22], "radius": 460}' role="img" aria-label="A sprint board for an inventory sync project: stock sync shipped, AI product descriptions in review, price alerts in progress">
+        <div class="ly-piece" aria-hidden="true">
+          <div class="ui ui-panel ui-win" data-ui="window" data-open="Planned" data-work="In progress" data-done="Shipped">
+            <div class="ui-win__bar">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="ui-win__crumb">Inventory sync <i>/</i> <b>Sprint 4</b></span>
+              <span class="ui-spacer"></span>
+              <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Search</span><span class="ui-kbd">/</span></span>
+            </div>
+            <div class="ui-win__body">
+              <nav class="ui-win__side" aria-hidden="true">
+                <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 3.5h11v9h-11z"/><path d="M6.5 3.5v9M10 3.5v9"/></svg>Board<em>12</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Shipped<em>8</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg>Review<em>2</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg>Releases</span>
+                <span class="ui-win__label">Repos</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>erp-sync</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>storefront</span>
+              </nav>
+              <div class="ui-win__main">
+                <div class="ui-win__cols" aria-hidden="true"><span>Owner</span><span>Item</span><span>Status</span><span>Due</span></div>
+                <ul class="ui-win__rows">
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">NP</span><span class="ui-win__who">Nimal</span><span class="ui-win__sub">Shopify to ERP stock sync</span><span class="ui-win__st is-done" data-st>Shipped</span><span class="ui-win__age">Mon</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">AF</span><span class="ui-win__who">Ayesha</span><span class="ui-win__sub">AI product descriptions</span><span class="ui-win__st is-you" data-st>In review</span><span class="ui-win__age">Wed</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">KS</span><span class="ui-win__who">Kasun</span><span class="ui-win__sub">Price discrepancy alerts</span><span class="ui-win__st" data-st>In progress</span><span class="ui-win__age">Thu</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">DJ</span><span class="ui-win__who">Dilini</span><span class="ui-win__sub">Operations dashboard</span><span class="ui-win__st" data-st>Planned</span><span class="ui-win__age">Fri</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">NP</span><span class="ui-win__who">Nimal</span><span class="ui-win__sub">Supplier CSV import</span><span class="ui-win__st is-done" data-st>Shipped</span><span class="ui-win__age">Tue</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">AF</span><span class="ui-win__who">Ayesha</span><span class="ui-win__sub">Returns workflow</span><span class="ui-win__st" data-st>Planned</span><span class="ui-win__age">Fri</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section g2" id="services" aria-labelledby="services-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="services-h">The software and AI we build. <span class="muted">One team from the first sketch to production.</span></h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row card--open span-6 m-nolift">
+            <h3>AI support agents</h3>
+            <p>Agents answer from your docs and past tickets, then hand the hard cases to a person.</p>
+            <div class="panel">
+              <div class="stage stage--fade-b"><div class="at-rise to-edge fit" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:48px;--ay-sm:16px" data-ui-loop>
+                <div class="ui ui-panel ui-chat" data-ui="chat">
+                  <div class="ui-head"><span class="ui-agent" aria-hidden="true"></span><div class="ui-title">Support agent</div><span class="ui-chat__online">Online</span><span class="ui-spacer"></span></div>
+                  <div class="ui-chat__body">
+                    <div class="ui-chat__day">Today, 10:12</div>
+                    <div class="ui-msg ui-msg--me" data-chat-q><span class="ui-msg__text">Has order 10482 left the warehouse?</span></div>
+                    <div class="ui-msg ui-msg--bot" data-chat-a>
+                      <span class="ui-agent ui-msg__av" aria-hidden="true"></span>
+                      <span class="ui-msg__col">
+                        <span class="ui-chat__typing" aria-hidden="true"><i></i><i></i><i></i></span>
+                        <span class="ui-chat__answer">Yes. It left Colombo this morning and arrives <b>on Thursday</b>.</span>
+                        <span class="ui-chat__srcs"><span class="ui-chat__src"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 5.5 8 2.5l5.5 3v5L8 13.5l-5.5-3z"/><path d="M2.5 5.5 8 8.5l5.5-3M8 8.5v5"/></svg>Order 10482</span><span class="ui-chat__src"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg>Shipping policy</span></span>
+                      </span>
+                    </div>
+                    <div class="ui-msg ui-msg--me"><span class="ui-msg__text">That was quick, thanks.</span></div>
+                  </div>
+                  <div class="ui-chat__input"><span class="ui-chat__ph">Write a message</span><span class="ui-chat__send" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 13V3.5M3.8 7.5 8 3.3l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+                </div>
+              </div></div>
+            </div>
+          </article>
+          <article class="card card--row card--open span-6 m-nolift">
+            <h3>Back-office process automation</h3>
+            <p>One email starts the whole chain: the invoice, the stock update and the CRM record.</p>
+            <div class="panel">
+              <div class="dg" data-diagram='{"layout":"lanes","alt":"An order email reaches the workflow, which drafts the invoice, updates stock in Shopify and adds the contact to Salesforce.","input":{"label":"Inbox","icon":"gmail","sub":"orders@"},"core":{"label":"Workflow","icon":"ui:workflow"},"lanes":[{"label":"Invoice","icon":"ui:file-text","done":true,"sub":"Drafted"},{"label":"Stock","icon":"shopify","done":true,"sub":"Shopify"},{"label":"CRM","icon":"salesforce","done":true,"sub":"Salesforce"}]}'></div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-6 m-nolift">
+          <h3>Web and mobile apps</h3>
+          <p>Customer portals, internal tools and mobile apps, tested on every commit before release.</p>
+          <div class="panel">
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:340px;--ax:max(24px, 50% - 170px);--ay:40px;--ay-sm:16px">
+              <div class="ui ui-panel ui-checks" data-ui="checklist">
+                <div class="ui-checks__head"><div class="ui-title">Release 2.3</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>3 of 5</div></div>
+                <div class="ui-checks__bar"><i data-checks-bar style="--k:0.6"></i></div>
+                <ul class="ui-checks__list">
+                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">412 API tests pass</span></li>
+                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Accessibility review</span></li>
+                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">App Store build uploaded</span></li>
+                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Client sign-off on staging</span></li>
+                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Deploy to production</span></li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-6 m-nolift">
+          <h3>System integrations</h3>
+          <p>Orders, payments and contacts stay in step across the tools your team already uses.</p>
+          <div class="panel">
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:380px;--ax:max(24px, 50% - 190px);--ay:40px;--ay-sm:16px">
+              <div class="ui ui-panel ui-apps" data-ui="integrations">
+                <div class="ui-head"><div class="ui-title">Connected systems</div><span class="ui-spacer"></span><div class="ui-meta" data-apps-count>3 connected</div></div>
+                <ul class="ui-apps__list">
+                  <li class="ui-app is-on"><span class="ui-logo ui-logo--sm"><img class="ic" data-icon="shopify" src="/assets/icons/shopify.svg" alt="" width="40" height="40" loading="lazy"></span><span class="ui-app__text"><span class="ui-app__name">Shopify</span><span class="ui-app__sub">Orders and stock levels</span></span><span class="ui-app__state"><span class="ui-chip ui-app__on">Connected</span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-app__connect" type="button" tabindex="-1"><span class="ui-spin ui-app__spin" aria-hidden="true"></span><span>Connect</span></button></span></li>
+                  <li class="ui-app is-on"><span class="ui-logo ui-logo--sm"><img class="ic ic-land" data-icon="salesforce" src="/assets/icons/salesforce.svg" alt="" width="40" height="28" loading="lazy"></span><span class="ui-app__text"><span class="ui-app__name">Salesforce</span><span class="ui-app__sub">Contacts and deals</span></span><span class="ui-app__state"><span class="ui-chip ui-app__on">Connected</span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-app__connect" type="button" tabindex="-1"><span class="ui-spin ui-app__spin" aria-hidden="true"></span><span>Connect</span></button></span></li>
+                  <li class="ui-app" data-apps-target><span class="ui-logo ui-logo--sm"><img class="ic" data-icon="slack" src="/assets/icons/slack.svg" alt="" width="40" height="40" loading="lazy"></span><span class="ui-app__text"><span class="ui-app__name">Slack</span><span class="ui-app__sub">Alerts for the finance team</span></span><span class="ui-app__state"><span class="ui-chip ui-app__on">Connected</span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-app__connect" type="button" tabindex="-1"><span class="ui-spin ui-app__spin" aria-hidden="true"></span><span>Connect</span></button></span></li>
+                  <li class="ui-app is-on"><span class="ui-logo ui-logo--sm"><img class="ic ic-tall" data-icon="google-sheets" src="/assets/icons/google-sheets.svg" alt="" width="28" height="40" loading="lazy"></span><span class="ui-app__text"><span class="ui-app__name">Google Sheets</span><span class="ui-app__sub">Finance targets</span></span><span class="ui-app__state"><span class="ui-chip ui-app__on">Connected</span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-app__connect" type="button" tabindex="-1"><span class="ui-spin ui-app__spin" aria-hidden="true"></span><span>Connect</span></button></span></li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="process" data-moment="line-carries-colour" data-moment-opts='{"from": "base"}' style="--hm: 2" aria-labelledby="process-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="process-h">How a project runs, in 3 steps. <span class="muted">You see progress every two weeks.</span></h2>
+      </div>
+      <div class="grid">
+        <article class="card card--row span-4 m-nolift">
+          <span class="step-num">1</span>
+          <h3>A software blueprint in week 1</h3>
+          <p>We turn your goals into a scope, an architecture and a sprint plan you sign off.</p>
+          <div class="panel panel--flush">
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:340px;--ax:max(24px, 50% - 170px);--ay:32px;--ay-sm:16px" data-ui-loop>
+              <div class="ui ui-panel ui-checks" data-ui="checklist">
+                <div class="ui-checks__head"><div class="ui-title">Project blueprint</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>2 of 5</div></div>
+                <div class="ui-checks__bar"><i data-checks-bar style="--k:0.4"></i></div>
+                <ul class="ui-checks__list">
+                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Goals and success metrics</span></li>
+                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Architecture and data model</span></li>
+                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Integration list</span></li>
+                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Six-sprint plan</span></li>
+                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Your sign-off</span></li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
+        </article>
+        <article class="card card--row span-4 m-nolift">
+          <span class="step-num">2</span>
+          <h3>A working build every 2 weeks</h3>
+          <p>Every sprint ends with a build you can click through and a short review call.</p>
+          <div class="panel panel--flush">
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:380px;--ax:max(24px, 50% - 190px);--ay:calc(100% - 180px);--ay-sm:calc(100% - 180px)">
+              <div class="ui ui-notify" data-ui="notify">
+                <ul class="ui-notify__list" data-notify-list>
+                  <li class="ui-note"><span class="ui-agent ui-note__av" aria-hidden="true"></span><span class="ui-note__text"><span class="ui-note__title">Sprint 4 build is ready<time>now</time></span><span class="ui-note__body">Staging link and release notes</span></span><span class="ui-btn ui-btn--sm ui-note__btn">Open</span></li>
+                  <li class="ui-note"><span class="ui-avatar ui-note__av" data-tone="3">AF</span><span class="ui-note__text"><span class="ui-note__title">Ayesha merged price alerts<time>2h</time></span><span class="ui-note__body">38 commits on main this sprint</span></span></li>
+                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Review call booked<time>1d</time></span><span class="ui-note__body">Friday, 30 minutes</span></span></li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
+        </article>
+        <article class="card card--row span-4 m-nolift">
+          <span class="step-num">3</span>
+          <h3>Support after launch</h3>
+          <p>After launch we watch how it performs, fix what slows people down and add what comes next.</p>
+          <div class="panel panel--flush">
+            <div class="stage stage--fade-b"><div class="at-corner" style="--ax:24px;--ay:32px">
+              <div class="ui ui-panel ui-stat" data-ui="stat" data-from="88" data-to="94" data-suffix="%">
+                <div class="ui-stat__head">
+                  <div class="ui-stat__top"><span class="ui-stat__label">Tasks the agent completes</span><span class="ui-stat__range">Last 14 days</span></div>
+                  <div class="ui-stat__line"><span class="ui-stat__num" data-stat-num>94%</span><span class="ui-chip ui-chip--plain ui-stat__delta"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 9.5v-7M3 5.5l3-3 3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>6 pts</span></div>
+                </div>
+                <div class="ui-stat__chart">
+                  <svg class="ui-stat__svg" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
+                    <path class="ui-stat__grid" d="M0 30.5H400M0 60.5H400M0 90.5H400"/>
+                    <path class="ui-stat__cover" fill-rule="evenodd" d=""/>
+                    <g class="ui-stat__bars"><rect rx="3" x="0.00" y="49.04" width="21.14" height="70.96"/><rect rx="3" x="29.14" y="44.86" width="21.14" height="75.14"/><rect rx="3" x="58.29" y="46.95" width="21.14" height="73.05"/><rect rx="3" x="87.43" y="40.76" width="21.14" height="79.24"/><rect rx="3" x="116.57" y="42.22" width="21.14" height="77.78"/><rect rx="3" x="145.71" y="36.04" width="21.14" height="83.96"/><rect rx="3" x="174.86" y="38.13" width="21.14" height="81.87"/><rect rx="3" x="204.00" y="31.94" width="21.14" height="88.06"/><rect rx="3" x="233.14" y="33.40" width="21.14" height="86.60"/><rect rx="3" x="262.29" y="27.85" width="21.14" height="92.15"/><rect rx="3" x="291.43" y="29.31" width="21.14" height="90.69"/><rect rx="3" x="320.57" y="23.12" width="21.14" height="96.88"/><rect rx="3" x="349.71" y="21.21" width="21.14" height="98.79"/><rect rx="3" x="378.86" y="16.30" width="21.14" height="103.70"/></g>
+                  </svg>
+                  <div class="ui-stat__axis" aria-hidden="true"><span>Nov 22</span><span>Nov 29</span><span>Today</span></div>
+                </div>
+              </div>
+            </div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 stack-4">
+          <h2 id="faq-h">Questions before you start</h2>
+          <p class="muted">Anything else, ask us directly.</p>
+          <p><a class="link" href="#start">Ask about your project</a></p>
+        </div>
+        <div class="faq span-6 start-7">
+          <!--faqs-->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="stack" aria-labelledby="stack-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="stack-h">Tools and integrations we build with. <span class="muted">We match the systems you already run.</span></h2>
+      </div>
+      <div class="ic-grid ic-grid--mosaic ic-grid--cols-4 tools" data-visual role="img" aria-label="OpenAI, Anthropic, LangChain, Python, PyTorch, n8n, Zapier, React, Node.js, TypeScript, PostgreSQL, MongoDB, AWS, Google Cloud, Docker and Vercel">
+          <div class="ic-cell"><span class="ic-tile ic-tile--40"><img class="ic ic-ink" data-icon="openai" src="/assets/icons/openai.svg" alt="" width="40" height="40" loading="lazy"></span><div><div class="ic-cell__name">OpenAI</div><div class="ic-cell__meta">Language models</div></div></div>
+          <div class="ic-cell"><span class="ic-tile ic-tile--40"><img class="ic ic-land ic-ink" data-icon="anthropic" src="/assets/icons/anthropic.svg" alt="" width="40" height="28" loading="lazy"></span><div><div class="ic-cell__name">Anthropic</div><div class="ic-cell__meta">Language models</div></div></div>
+          <div class="ic-cell"><span class="ic-tile ic-tile--40"><img class="ic ic-ink" data-icon="langchain" src="/assets/icons/langchain.svg" alt="" width="40" height="40" loading="lazy"></span><div><div class="ic-cell__name">LangChain</div><div class="ic-cell__meta">Agent frameworks</div></div></div>
+          <div class="ic-cell"><span class="ic-tile ic-tile--40"><img class="ic" data-icon="python" src="/assets/icons/python.svg" alt="" width="40" height="40" loading="lazy"></span><div><div class="ic-cell__name">Python</div><div class="ic-cell__meta">AI and data</div></div></div>
+          <div class="ic-cell"><span class="ic-tile ic-tile--40"><img class="ic" data-icon="pytorch" src="/assets/icons/pytorch.svg" alt="" width="40" height="40" loading="lazy"></span><div><div class="ic-cell__name">PyTorch</div><div class="ic-cell__meta">Model training</div></div></div>
+          <div class="ic-cell"><span class="ic-tile ic-tile--40"><img class="ic ic-wide" data-icon="n8n" src="/assets/icons/n8n.svg" alt="" width="40" height="20" loading="lazy"></span><div><div class="ic-cell__name">n8n</div><div class="ic-cell__meta">Workflows</div></div></div>
+          <div class="ic-cell"><span class="ic-tile ic-tile--40"><img class="ic" data-icon="si:zapier" src="/assets/icons/si-zapier.svg" alt="" width="40" height="40" loading="lazy"></span><div><div class="ic-cell__name">Zapier</div><div class="ic-cell__meta">Workflows</div></div></div>
+          <div class="ic-cell"><span class="ic-tile ic-tile--40"><img class="ic" data-icon="react" src="/assets/icons/react.svg" alt="" width="40" height="40" loading="lazy"></span><div><div class="ic-cell__name">React</div><div class="ic-cell__meta">Web and mobile</div></div></div>
+          <div class="ic-cell"><span class="ic-tile ic-tile--40"><img class="ic" data-icon="nodejs" src="/assets/icons/nodejs.svg" alt="" width="40" height="40" loading="lazy"></span><div><div class="ic-cell__name">Node.js</div><div class="ic-cell__meta">APIs</div></div></div>
+          <div class="ic-cell"><span class="ic-tile ic-tile--40"><img class="ic" data-icon="typescript" src="/assets/icons/typescript.svg" alt="" width="40" height="40" loading="lazy"></span><div><div class="ic-cell__name">TypeScript</div><div class="ic-cell__meta">Web and APIs</div></div></div>
+          <div class="ic-cell"><span class="ic-tile ic-tile--40"><img class="ic" data-icon="postgres" src="/assets/icons/postgres.svg" alt="" width="40" height="40" loading="lazy"></span><div><div class="ic-cell__name">PostgreSQL</div><div class="ic-cell__meta">Databases</div></div></div>
+          <div class="ic-cell"><span class="ic-tile ic-tile--40"><img class="ic ic-tall" data-icon="mongodb" src="/assets/icons/mongodb.svg" alt="" width="28" height="40" loading="lazy"></span><div><div class="ic-cell__name">MongoDB</div><div class="ic-cell__meta">Databases</div></div></div>
+          <div class="ic-cell"><span class="ic-tile ic-tile--40"><img class="ic ic-land" data-icon="aws" src="/assets/icons/aws.svg" alt="" width="40" height="28" loading="lazy"></span><div><div class="ic-cell__name">AWS</div><div class="ic-cell__meta">Cloud</div></div></div>
+          <div class="ic-cell"><span class="ic-tile ic-tile--40"><img class="ic" data-icon="google-cloud" src="/assets/icons/google-cloud.svg" alt="" width="40" height="40" loading="lazy"></span><div><div class="ic-cell__name">Google Cloud</div><div class="ic-cell__meta">Cloud</div></div></div>
+          <div class="ic-cell"><span class="ic-tile ic-tile--40"><img class="ic ic-land" data-icon="docker" src="/assets/icons/docker.svg" alt="" width="40" height="28" loading="lazy"></span><div><div class="ic-cell__name">Docker</div><div class="ic-cell__meta">Deployment</div></div></div>
+          <div class="ic-cell"><span class="ic-tile ic-tile--40"><img class="ic ic-ink" data-icon="vercel" src="/assets/icons/vercel.svg" alt="" width="40" height="40" loading="lazy"></span><div><div class="ic-cell__name">Vercel</div><div class="ic-cell__meta">Hosting</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2" id="work" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="work-h">Recent software projects. <span class="muted">Four builds and what changed for each client.</span></h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row card--open span-6 m-nolift">
+            <h3>Support automation for a SaaS company</h3>
+            <p>Trained on its docs and past tickets, the agent now resolves 40% of routine questions alone.</p>
+            <div class="panel">
+              <div class="stage stage--fade-b"><div class="at-rise to-edge fit" style="--fit-max:380px;--ax:max(24px, 50% - 190px);--ay:48px;--ay-sm:16px" data-ui-loop>
+                <div class="ui ui-panel ui-search" data-ui="search">
+                  <div class="ui-search__field"><svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-search__q"><span data-search-q>reset sso login</span><i class="ui-search__caret"></i></span><kbd class="ui-search__kbd">Ctrl K</kbd></div>
+                  <div class="ui-search__group">Sources the agent read</div>
+                  <ul class="ui-search__list" data-search-list>
+                    <li class="ui-search__row is-sel"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg></span><span class="ui-search__t"><b>Reset</b> your <b>SSO</b> connection</span><span class="ui-search__m">Docs</span></li>
+                    <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 4.5h11v8h-11z"/><path d="m2.5 5 5.5 4 5.5-4"/></svg></span><span class="ui-search__t">Ticket 8812: <b>SSO</b> <b>login</b> loop</span><span class="ui-search__m">Ticket</span></li>
+                    <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg></span><span class="ui-search__t">Okta and Azure AD <b>setup</b></span><span class="ui-search__m">Docs</span></li>
+                  </ul>
+                  <div class="ui-search__foot"><span><kbd>&uarr;</kbd><kbd>&darr;</kbd> to move</span><span><kbd>Enter</kbd> to open</span></div>
+                </div>
+              </div></div>
+            </div>
+          </article>
+          <article class="card card--row card--open span-6 m-nolift">
+            <h3>Catalogue software for a retailer</h3>
+            <p>It writes product descriptions in several languages and keeps stock in sync across four platforms.</p>
+            <div class="panel">
+              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:380px;--ax:max(24px, 50% - 190px);--ay:40px;--ay-sm:16px">
+                <div class="ui ui-panel ui-apps" data-ui="integrations">
+                  <div class="ui-head"><div class="ui-title">Stock sync</div><span class="ui-spacer"></span><div class="ui-meta" data-apps-count>3 of 4 synced</div></div>
+                  <ul class="ui-apps__list">
+                    <li class="ui-app is-on"><span class="ui-logo ui-logo--sm"><img class="ic" data-icon="shopify" src="/assets/icons/shopify.svg" alt="" width="40" height="40" loading="lazy"></span><span class="ui-app__text"><span class="ui-app__name">Shopify</span><span class="ui-app__sub">2,140 products, every 5 min</span></span><span class="ui-app__state"><span class="ui-chip ui-app__on">Synced</span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-app__connect" type="button" tabindex="-1"><span class="ui-spin ui-app__spin" aria-hidden="true"></span><span>Sync</span></button></span></li>
+                    <li class="ui-app is-on"><span class="ui-logo ui-logo--sm"><img class="ic" data-icon="etsy" src="/assets/icons/etsy.svg" alt="" width="40" height="40" loading="lazy"></span><span class="ui-app__text"><span class="ui-app__name">Etsy</span><span class="ui-app__sub">Listings in English and Arabic</span></span><span class="ui-app__state"><span class="ui-chip ui-app__on">Synced</span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-app__connect" type="button" tabindex="-1"><span class="ui-spin ui-app__spin" aria-hidden="true"></span><span>Sync</span></button></span></li>
+                    <li class="ui-app" data-apps-target><span class="ui-logo ui-logo--sm"><img class="ic ic-wide" data-icon="si:ebay" src="/assets/icons/ebay.svg" alt="" width="40" height="20" loading="lazy"></span><span class="ui-app__text"><span class="ui-app__name">eBay</span><span class="ui-app__sub">Clearance store</span></span><span class="ui-app__state"><span class="ui-chip ui-app__on">Synced</span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-app__connect" type="button" tabindex="-1"><span class="ui-spin ui-app__spin" aria-hidden="true"></span><span>Sync</span></button></span></li>
+                    <li class="ui-app is-on"><span class="ui-logo ui-logo--sm"><img class="ic ic-tall" data-icon="google-sheets" src="/assets/icons/google-sheets.svg" alt="" width="28" height="40" loading="lazy"></span><span class="ui-app__text"><span class="ui-app__name">Google Sheets</span><span class="ui-app__sub">Supplier price list</span></span><span class="ui-app__state"><span class="ui-chip ui-app__on">Synced</span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-app__connect" type="button" tabindex="-1"><span class="ui-spin ui-app__spin" aria-hidden="true"></span><span>Sync</span></button></span></li>
+                  </ul>
+                </div>
+              </div></div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-6 m-nolift">
+          <h3>Financial reporting software</h3>
+          <p>A pipeline joins several accounting streams, flags mismatches as they happen and builds the monthly report.</p>
+          <div class="panel">
+            <div class="stage stage--fade-b"><div class="at-corner" style="--ax:32px;--ay:40px">
+              <div class="ui ui-panel ui-stat" data-ui="stat" data-from="10" data-to="2" data-suffix=" days">
+                <div class="ui-stat__head">
+                  <div class="ui-stat__top"><span class="ui-stat__label">Time to close the month</span><span class="ui-stat__range">This quarter</span></div>
+                  <div class="ui-stat__line"><span class="ui-stat__num" data-stat-num>2 days</span><span class="ui-chip ui-chip--plain ui-stat__delta"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2.5v7M3 6.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>80%</span><span class="ui-stat__sub">vs. 10 days before</span></div>
+                </div>
+                <div class="ui-stat__chart">
+                  <svg class="ui-stat__svg" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
+                    <path class="ui-stat__grid" d="M0 30.5H400M0 60.5H400M0 90.5H400"/>
+                    <path class="ui-stat__cover" fill-rule="evenodd" d=""/>
+                    <g class="ui-stat__bars"><rect rx="3" x="0.00" y="16.30" width="21.14" height="103.70"/><rect rx="3" x="29.14" y="20.86" width="21.14" height="99.14"/><rect rx="3" x="58.29" y="18.95" width="21.14" height="101.05"/><rect rx="3" x="87.43" y="30.76" width="21.14" height="89.24"/><rect rx="3" x="116.57" y="38.22" width="21.14" height="81.78"/><rect rx="3" x="145.71" y="46.04" width="21.14" height="73.96"/><rect rx="3" x="174.86" y="55.13" width="21.14" height="64.87"/><rect rx="3" x="204.00" y="62.94" width="21.14" height="57.06"/><rect rx="3" x="233.14" y="70.40" width="21.14" height="49.60"/><rect rx="3" x="262.29" y="78.85" width="21.14" height="41.15"/><rect rx="3" x="291.43" y="84.31" width="21.14" height="35.69"/><rect rx="3" x="320.57" y="90.12" width="21.14" height="29.88"/><rect rx="3" x="349.71" y="94.21" width="21.14" height="25.79"/><rect rx="3" x="378.86" y="98.30" width="21.14" height="21.70"/></g>
+                  </svg>
+                  <div class="ui-stat__axis" aria-hidden="true"><span>Jul</span><span>Sep</span><span>Nov</span></div>
+                </div>
+              </div>
+            </div></div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-6 m-nolift">
+          <h3>Answers from live internal docs</h3>
+          <p>Retrieval-backed agents for a fast-growing tech company cut its ticket volume by half.</p>
+          <div class="panel">
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:380px;--ax:max(24px, 50% - 190px);--ay:calc(100% - 180px);--ay-sm:calc(100% - 180px)">
+              <div class="ui ui-notify" data-ui="notify">
+                <ul class="ui-notify__list" data-notify-list>
+                  <li class="ui-note"><span class="ui-agent ui-note__av" aria-hidden="true"></span><span class="ui-note__text"><span class="ui-note__title">Answered from the wiki<time>now</time></span><span class="ui-note__body">VPN setup for new laptops, 2 sources</span></span><span class="ui-btn ui-btn--sm ui-note__btn">View</span></li>
+                  <li class="ui-note"><span class="ui-avatar ui-note__av" data-tone="4">TW</span><span class="ui-note__text"><span class="ui-note__title">Tharindu took over a ticket<time>9m</time></span><span class="ui-note__body">Billing change on an enterprise plan</span></span></li>
+                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">212 questions answered</span><span class="ui-note__body">Around the clock, none reopened</span></span></li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2m" id="start" aria-labelledby="start-h">
+    <div class="wrap grid grid--top">
+        <div class="span-5 stack-5">
+          <h2 id="start-h">Start a software project</h2>
+          <p class="t-lead">A rough idea is enough. Email <a class="link" href="mailto:hello@critico.live">hello@critico.live</a>, call <a class="link" href="tel:+94740224877">+94 74 022 4877</a> or use the form.</p>
+          <div class="frame frame--lit start__frame" data-visual role="img" aria-label="What happens after you write: your request arrives, an engineer replies with questions, and a first call is booked">
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:380px;--ax:max(24px, 50% - 190px);--ay:32px;--ay-sm:16px">
+              <div class="ui ui-notify" data-ui="notify">
+                <ul class="ui-notify__list" data-notify-list>
+                  <li class="ui-note"><span class="ui-avatar ui-note__av" data-tone="1">NP</span><span class="ui-note__text"><span class="ui-note__title">Nimal replied to your request<time>now</time></span><span class="ui-note__body">Three questions about your stock data</span></span><span class="ui-btn ui-btn--sm ui-note__btn">Reply</span></li>
+                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"/></svg></span><span class="ui-note__text"><span class="ui-note__title">First call booked<time>1h</time></span><span class="ui-note__body">Tuesday, 30 minutes on Google Meet</span></span></li>
+                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Request received<time>3h</time></span><span class="ui-note__body">Inventory sync for four stores</span></span></li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
+        </div>
+        <form class="form span-6 start-7" action="mailto:hello@critico.live" method="post" enctype="text/plain" data-endpoint="/api/contact" data-sent="Your project request is in. We reply within one business day." novalidate>
+          <div class="field"><label for="f-name">Your name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
+            <p class="field__error" id="f-name-err" hidden>Write your name so we know who to reply to.</p></div>
+          <div class="field"><label for="f-email">Work email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
+            <p class="field__error" id="f-email-err" hidden>Write an email address with an @, like name@company.com.</p></div>
+          <div class="field"><label for="f-company">Company</label>
+            <input id="f-company" name="company" type="text" autocomplete="organization"></div>
+          <div class="field"><label for="f-start">When do you want to start?</label>
+            <select id="f-start" name="timeline"><option>This month</option><option>In one to three months</option><option>Later this year</option><option>Not sure yet</option></select></div>
+          <div class="field field--full"><label for="f-message">What do you want to build?</label>
+            <textarea id="f-message" name="message" rows="4" required aria-describedby="f-message-err"></textarea>
+            <p class="field__error" id="f-message-err" hidden>Write a line or two about the project.</p></div>
+          <div class="btn-row"><button class="btn btn--primary" type="submit">Start a project</button></div>
+          <p class="form__status" role="status" data-form-status></p>
+          <p class="t-small muted">We reply within one business day. Read our <a class="link" href="/privacy-policy">privacy policy</a>.</p>
+        </form>
+    </div>
+  </section>
+</main>
+<!--partial:footer-->
+<script type="module" src="/assets/system.js" vite-ignore></script>
+<script type="module" src="/assets/motion/motion.js" vite-ignore></script>
+<script type="module" src="/assets/layout/layout.js" vite-ignore></script>
+<script type="module" src="/assets/diagrams/mount.js" vite-ignore></script>
   </body>
 </html>

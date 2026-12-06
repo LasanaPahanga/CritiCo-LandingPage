@@ -93,7 +93,7 @@ export const pages: Record<string, PageMeta> = {
     path: "/privacy-policy",
     title: PRIVACY_TITLE,
     description:
-      "How CritiCo collects, uses and protects the information you share through critico.live, including the contact form, newsletter and analytics.",
+      "How CritiCo collects, uses and protects the information you share through critico.live, including the contact form and analytics.",
     jsonLd: [organization, website, webPage("/privacy-policy", PRIVACY_TITLE)],
   },
 };

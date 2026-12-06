@@ -14,23 +14,23 @@ export const CONTACT = {
 
 export const faqs = [
   {
-    q: "Why should I build custom software instead of using a subscription tool?",
-    a: "Subscription tools are great for starting, but they often become a feature prison as you grow. Bespoke software removes monthly per-user fees and gives you full control over the roadmap, so the software fits your business, not the other way around.",
+    q: "Why build custom software instead of subscribing?",
+    a: "Subscription tools are a good start but get in the way as you grow. Custom software has no per-user fees, and you decide what it does next.",
   },
   {
-    q: "What if I only have a rough idea and no technical specs?",
-    a: "That's where most of our best projects start. We help with product strategy as well as code: together we turn your idea into a clickable prototype, then a technical roadmap, before any production code is written.",
+    q: "What if I only have a rough idea for the software?",
+    a: "Most of our projects start that way. We turn the idea into a clickable prototype and a technical plan before any production code is written.",
   },
   {
-    q: "Can you integrate with my existing data and systems?",
-    a: "Yes. Whether it's a legacy SQL database, a tangle of spreadsheets or a set of third-party APIs, we build the connections that make separate systems work together.",
+    q: "Can you connect our existing software?",
+    a: "Yes. A legacy SQL database, a tangle of spreadsheets or third-party APIs: we build the connections so they work as one system.",
   },
   {
-    q: "How do you handle changes during development?",
-    a: "We work in two-week sprints, so you see progress every two weeks. If we find a better approach mid-build, we change course. You're never locked into a rigid plan made before the work started.",
+    q: "What happens if plans change mid-build?",
+    a: "We work in two-week sprints, so the plan can change at every review. You are never locked into decisions made before the work started.",
   },
   {
-    q: "Who owns the source code when the project ends?",
-    a: "You own 100% of the IP and source code. We offer ongoing support, but we build with industry-standard tools so any competent engineering team could take over if you move in-house.",
+    q: "Who owns the software when the project ends?",
+    a: "You own all of the code and IP. We build with standard tools, so any capable team can take it over if you move in-house.",
   },
 ];
