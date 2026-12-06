@@ -94,7 +94,7 @@ export const TechStack = () => {
             
             <div className="tech-stack-cta">
               <div className="tech-stack-cta-inner">
-                <a href="mailto:critico@gmail.com?subject=New%20Project%20Inquiry" className="button-primary w-inline-block">
+                <a href="mailto:hello@critico.live?subject=New%20Project%20Inquiry" className="button-primary w-inline-block">
                   <div className="button-primary-inner justify-center">
                     <div className="button-text">Turn This Stack Into Results</div>
                   </div>
