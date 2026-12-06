@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 53" width="44" height="53" fill="none">
+  <defs>
+    <linearGradient id="cm-body" x1="30" y1="0" x2="14" y2="53" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2A8FD4"/>
+      <stop offset=".55" stop-color="#1F6CC2"/>
+      <stop offset="1" stop-color="#2C44A8"/>
+    </linearGradient>
+    <linearGradient id="cm-fold" x1="42" y1="12" x2="14" y2="31" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1F86D0"/>
+      <stop offset="1" stop-color="#4AAEE8"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#cm-body)" d="M22 0 43.6 11.6v2.2L20 29.2V33l-8-4.6v-3.9l16-12-6-3.4-14.4 8.8v16L22 42.6l12-7 6.6 4L22 52.8 0 39.4V13.4Z"/>
+  <path fill="url(#cm-fold)" d="M28 12.5 43.6 13.8 20 29.2V33l-8-4.6v-3.9Z"/>
+  <path fill="#D6142D" d="M33.8 23.6 39.8 27.2l-6 3.6Z"/>
+</svg>

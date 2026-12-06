@@ -1,60 +1,62 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import { PrimaryLink } from "./ui";
 
 const stack1 = [
-  { name: "LangChain", icon: "https://cdn.simpleicons.org/langchain" },
-  { name: "TensorFlow", icon: "https://cdn.simpleicons.org/tensorflow" },
-  { name: "PyTorch", icon: "https://cdn.simpleicons.org/pytorch" },
-  { name: "OpenAI", icon: "https://cdn.jsdelivr.net/npm/simple-icons/icons/openai.svg" },
-  { name: "Anthropic", icon: "https://cdn.jsdelivr.net/npm/simple-icons/icons/anthropic.svg" },
-  { name: "Zapier", icon: "https://cdn.simpleicons.org/zapier" },
-  { name: "Make", icon: "https://cdn.simpleicons.org/make" },
-  { name: "n8n", icon: "https://cdn.simpleicons.org/n8n" },
-  { name: "Python", icon: "https://cdn.simpleicons.org/python" },
-  { name: "Docker", icon: "https://cdn.simpleicons.org/docker" },
+  { name: "LangChain", icon: "/assets/tools/langchain.svg" },
+  { name: "TensorFlow", icon: "/assets/tools/tensorflow.svg" },
+  { name: "PyTorch", icon: "/assets/tools/pytorch.svg" },
+  { name: "OpenAI", icon: "/assets/tools/openai.svg" },
+  { name: "Anthropic", icon: "/assets/tools/anthropic.svg" },
+  { name: "Zapier", icon: "/assets/tools/si-zapier.svg" },
+  { name: "Make", icon: "/assets/tools/make.svg" },
+  { name: "n8n", icon: "/assets/tools/n8n.svg" },
+  { name: "Python", icon: "/assets/tools/python.svg" },
+  { name: "Docker", icon: "/assets/tools/docker.svg" },
 ];
 
 const stack2 = [
-  { name: "Google Sheets", icon: "https://cdn.simpleicons.org/googlesheets" },
-  { name: "Airtable", icon: "https://cdn.simpleicons.org/airtable" },
-  { name: "Notion", icon: "https://cdn.simpleicons.org/notion" },
-  { name: "PostgreSQL", icon: "https://cdn.simpleicons.org/postgresql" },
-  { name: "BigQuery", icon: "https://cdn.simpleicons.org/googlebigquery" },
-  { name: "MongoDB", icon: "https://cdn.simpleicons.org/mongodb" },
-  { name: "HubSpot", icon: "https://cdn.simpleicons.org/hubspot" },
-  { name: "Salesforce", icon: "https://www.vectorlogo.zone/logos/salesforce/salesforce-icon.svg" },
-  { name: "Stripe", icon: "https://cdn.simpleicons.org/stripe" },
-  { name: "Shopify", icon: "https://cdn.simpleicons.org/shopify" },
-  { name: "JavaScript", icon: "https://cdn.simpleicons.org/javascript" },
+  { name: "Google Sheets", icon: "/assets/tools/google-sheets.svg" },
+  { name: "Airtable", icon: "/assets/tools/airtable.svg" },
+  { name: "Notion", icon: "/assets/tools/notion.svg" },
+  { name: "PostgreSQL", icon: "/assets/tools/postgres.svg" },
+  { name: "BigQuery", icon: "/assets/tools/googlebigquery.svg" },
+  { name: "MongoDB", icon: "/assets/tools/mongodb.svg" },
+  { name: "HubSpot", icon: "/assets/tools/si-hubspot.svg" },
+  { name: "Salesforce", icon: "/assets/tools/salesforce.svg" },
+  { name: "Stripe", icon: "/assets/tools/si-stripe.svg" },
+  { name: "Shopify", icon: "/assets/tools/shopify.svg" },
+  { name: "JavaScript", icon: "/assets/tools/javascript.svg" },
 ];
 
 const stack3 = [
-  { name: "Cloudflare", icon: "https://cdn.simpleicons.org/cloudflare" },
-  { name: "Datadog", icon: "https://cdn.simpleicons.org/datadog" },
-  { name: "Vercel", icon: "https://cdn.simpleicons.org/vercel" },
-  { name: "AWS", icon: "https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg" },
-  { name: "Google Cloud", icon: "https://www.vectorlogo.zone/logos/google_cloud/google_cloud-icon.svg" },
-  { name: "Azure", icon: "https://www.vectorlogo.zone/logos/microsoft_azure/microsoft_azure-icon.svg" },
-  { name: "GitHub", icon: "https://cdn.simpleicons.org/github" },
-  { name: "Twilio", icon: "https://upload.wikimedia.org/wikipedia/commons/7/7e/Twilio-logo-red.svg" },
-  { name: "Slack", icon: "https://upload.wikimedia.org/wikipedia/commons/d/d5/Slack_icon_2019.svg" },
-  { name: "Intercom", icon: "https://cdn.simpleicons.org/intercom" },
-  { name: "Figma", icon: "https://cdn.simpleicons.org/figma" },
+  { name: "Cloudflare", icon: "/assets/tools/cloudflare.svg" },
+  { name: "Datadog", icon: "/assets/tools/datadog.svg" },
+  { name: "Vercel", icon: "/assets/tools/vercel.svg" },
+  { name: "AWS", icon: "/assets/tools/aws.svg" },
+  { name: "Google Cloud", icon: "/assets/tools/google-cloud.svg" },
+  { name: "Azure", icon: "/assets/tools/azure.svg" },
+  { name: "GitHub", icon: "/assets/tools/github.svg" },
+  { name: "Twilio", icon: "/assets/tools/twilio.svg" },
+  { name: "Slack", icon: "/assets/tools/slack.svg" },
+  { name: "Intercom", icon: "/assets/tools/intercom.svg" },
+  { name: "Figma", icon: "/assets/tools/figma.svg" },
 ];
 
 const MarqueeRow = ({ items, direction = "left", duration = 20 }: { items: typeof stack1, direction?: "left" | "right", duration?: number }) => {
+  const reduced = useReducedMotion();
   return (
     <div className="tech-stack-info">
       <div className="tech-stack-marquee-list">
         <motion.div
-          animate={{ x: direction === "left" ? [0, "-50%"] : ["-50%", 0] }}
+          animate={reduced ? undefined : { x: direction === "left" ? [0, "-50%"] : ["-50%", 0] }}
           transition={{ duration, repeat: Infinity, ease: "linear" }}
           className="flex gap-[30px] whitespace-nowrap"
         >
           {/* We need at least 4 copies to ensure no gaps during animation if the list is short */}
           {[...items, ...items, ...items, ...items].map((item, i) => (
-            <div key={`${item.name}-${i}`} className="tech-stack-item">
-              <img src={item.icon} className="tech-stack-icon" alt={item.name} />
-              <div className="tech-stack-text text-linear-gradient">{item.name}</div>
+            <div key={`${item.name}-${i}`} className="tech-stack-item" aria-hidden={i >= items.length ? "true" : undefined}>
+              <img src={item.icon} className="tech-stack-icon" alt="" width="22" height="22" loading="lazy" />
+              <div className="tech-stack-text">{item.name}</div>
             </div>
           ))}
         </motion.div>
@@ -75,7 +77,7 @@ export const TechStack = () => {
                 <div className="pre-title">PLATFORMS WE USE</div>
                 <div className="pre-title-line"></div>
               </div>
-              <h2 className="tech-stack-title text-linear-gradient text-4xl md:text-5xl font-medium mt-8 text-center tracking-tight">
+              <h2 className="tech-stack-title heading-ink text-4xl md:text-5xl font-medium mt-8 text-center tracking-tight">
                 Battle Tested Tools
               </h2>
             </div>
@@ -93,20 +95,15 @@ export const TechStack = () => {
             <div className="tech-stack-content-overlay"></div>
             
             <div className="tech-stack-cta">
-              <div className="tech-stack-cta-inner">
-                <a href="mailto:hello@critico.live?subject=New%20Project%20Inquiry" className="button-primary w-inline-block">
-                  <div className="button-primary-inner justify-center">
-                    <div className="button-text">Turn This Stack Into Results</div>
-                  </div>
-                </a>
+              <div className="relative">
+                <PrimaryLink href="#ready-to-start">Turn This Stack Into Results</PrimaryLink>
               </div>
-              <div className="tech-stack-cta-blur"></div>
             </div>
           </div>
         </div>
 
         <div className="container">
-          <div className="tech-stack-info-text text-linear-gradient mt-16 opacity-80">
+          <div className="tech-stack-info-text mt-16">
             We use this stack to engineer high-performance systems — not experiments.
           </div>
         </div>

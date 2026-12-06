@@ -13,11 +13,9 @@ import { Footer } from "./components/Footer";
 
 export function App() {
   return (
-    <main className="relative min-h-screen bg-[#0a0d14] text-white selection:bg-[#60a5fa] selection:text-white overflow-x-hidden">
-      
-      {/* Global Background Glow */}
-      <div className="fixed inset-0 bg-[radial-gradient(circle_at_50%_-10%,rgba(96,165,250,0.08),transparent_80%)] pointer-events-none z-0"></div>
+    <main id="main" className="relative min-h-screen bg-paper text-ink overflow-x-hidden">
 
+      <a href="#service" className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-white focus:text-ink focus:shadow-lg">Skip to content</a>
       <div className="relative z-10">
         <Navbar />
         <Hero />
@@ -28,7 +26,7 @@ export function App() {
         <CaseStudies />
         
         {/* Spacing Divider */}
-        <div className="divider-horizontal w-full h-[1px] bg-[#1c2331] shadow-[inset_0_1.5px_#000] my-20"></div>
+        <div className="container"><div className="w-full h-px bg-line my-20"></div></div>
 
         <FAQs />
         <CTAReady />

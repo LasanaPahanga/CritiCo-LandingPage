@@ -1,4 +1,5 @@
 import { useState } from "preact/hooks";
+import { ArrowRight } from "lucide-react";
 
 type SubscribeState = "idle" | "loading" | "success" | "error";
 
@@ -35,9 +36,9 @@ const NewsletterForm = () => {
 
   if (state === "success") {
     return (
-      <div className="flex items-center gap-3 py-4 px-6 rounded-xl bg-[#161920] border border-white/5 max-w-sm">
+      <div className="flex items-center gap-3 py-4 px-6 rounded-xl bg-white border border-line max-w-sm">
         <div className="w-2 h-2 rounded-full bg-emerald-400 shrink-0 animate-pulse" />
-        <span className="text-sm text-[#858b94]">You're on the list. Talk soon.</span>
+        <span className="text-sm text-ink-2">You're on the list. Talk soon.</span>
       </div>
     );
   }
@@ -46,36 +47,35 @@ const NewsletterForm = () => {
     <form onSubmit={handleSubmit} className="flex flex-col gap-3">
       <div className="form-subscribe-wrap relative max-w-sm">
         <div className="relative flex items-center">
+          <label htmlFor="newsletter-email" className="sr-only">Email address</label>
           <input
+            id="newsletter-email"
+            name="email"
+            autoComplete="email"
             type="email"
             value={email}
             onInput={(e) => setEmail((e.target as HTMLInputElement).value)}
             required
             disabled={state === "loading"}
             placeholder="Enter email address"
-            className="form-input form-input-subscribe w-full bg-[#0a0d14] border border-white/10 rounded-xl py-4 pl-6 pr-16 text-sm text-white placeholder:text-[#858b94]/60 focus:outline-none focus:border-white/20 transition-colors disabled:opacity-60"
+            className="w-full bg-white border border-line rounded-xl py-4 pl-6 pr-16 text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-accent focus:ring-4 focus:ring-accent/10 transition disabled:opacity-60"
           />
           <button
             type="submit"
             disabled={state === "loading"}
-            className="button-subscribe absolute right-2 top-2 bottom-2 w-12 bg-[#1c2331] hover:bg-[#111] rounded-lg flex items-center justify-center transition-colors group disabled:opacity-60"
+            aria-label="Subscribe"
+            className="absolute right-2 top-2 bottom-2 w-12 bg-gradient-to-b from-[#2a86d0] to-[#1f62b8] hover:brightness-110 active:scale-95 rounded-lg flex items-center justify-center transition group disabled:opacity-60 text-white"
           >
             {state === "loading" ? (
-              <div className="w-4 h-4 border-2 border-white/20 border-t-white/80 rounded-full animate-spin" />
+              <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
             ) : (
-              <div className="w-5 h-5 opacity-60 group-hover:opacity-100 transition-opacity"
-                   style={{
-                     backgroundImage: 'url("https://cdn.prod.website-files.com/69217b531c82e74322a4631d/6923dcb2f7fe20cf455aeeb8_Footer%20Subscribe%20Icon.svg")',
-                     backgroundRepeat: 'no-repeat',
-                     backgroundPosition: 'center',
-                     backgroundSize: 'contain'
-                   }} />
+              <ArrowRight size={17} className="transition-transform group-hover:translate-x-0.5" />
             )}
           </button>
         </div>
       </div>
       {state === "error" && (
-        <p className="text-[11px] text-red-400/80 pl-1">{errorMsg}</p>
+        <p role="alert" className="text-[12px] text-signal pl-1">{errorMsg}</p>
       )}
     </form>
   );
@@ -83,7 +83,7 @@ const NewsletterForm = () => {
 
 export const Footer = () => {
   return (
-    <footer className="footer bg-[#0a0d14] relative border-t border-white/5 pt-20">
+    <footer className="footer bg-white relative border-t border-line pt-20">
       <div className="max-width footer-spacing relative px-6 md:px-0 mx-auto max-w-[1260px]">
         {/* Main Footer Info */}
         <div className="footer-info">
@@ -93,12 +93,12 @@ export const Footer = () => {
 
                 {/* Brand & Newsletter Column */}
                 <div className="footer-about-info flex flex-col gap-10">
-                  <img src="./assets/footer_logo.svg" className="w-[42px] h-auto" alt="CritiCo" />
+                  <img src="/assets/critico-mark.svg" width="42" height="51" className="w-[42px] h-auto" alt="CritiCo" />
                   <div className="subscribe-wrap flex flex-col gap-6">
-                    <h2 className="subscribe-title text-2xl font-medium text-white tracking-tight">Stay Ahead of the Curve</h2>
+                    <h2 className="subscribe-title text-2xl font-medium text-ink tracking-tight">Stay Ahead of the Curve</h2>
                     <NewsletterForm />
-                    <div className="subscribe-text text-[12px] text-[#858b94] font-medium">
-                      By submitting, you agree to <a href="./privacy-policy" className="legal-link text-white/40 hover:text-white underline underline-offset-4 decoration-white/10">our policy.</a>
+                    <div className="subscribe-text text-[12px] text-muted font-medium">
+                      By submitting, you agree to <a href="/privacy-policy" className="text-ink-2 hover:text-accent underline underline-offset-4 decoration-line-strong">our privacy policy</a>.
                     </div>
                   </div>
                 </div>
@@ -106,21 +106,21 @@ export const Footer = () => {
                 {/* Contact Info Column */}
                 <div className="footer-contact-info flex flex-col gap-10">
                   <div className="contact-info-inner flex flex-col gap-4">
-                    <div className="footer-title text-[11px] font-mono font-bold text-white/20 uppercase tracking-[0.4em]">Contact Info</div>
+                    <div className="footer-title text-[11px] font-mono font-bold text-muted uppercase tracking-[0.3em]">Contact Info</div>
                     <div className="contact-links-wrap flex flex-col gap-2">
-                      <a href="tel:+94740224877" className="contact-link text-xl text-[#858b94] hover:text-white transition-colors">+94 74 022 4877</a>
-                      <a href="mailto:hello@critico.live" className="contact-link text-xl text-[#858b94] hover:text-white transition-colors">hello@critico.live</a>
+                      <a href="tel:+94740224877" className="contact-link text-xl text-ink-2 hover:text-accent transition-colors">+94 74 022 4877</a>
+                      <a href="mailto:hello@critico.live" className="contact-link text-xl text-ink-2 hover:text-accent transition-colors">hello@critico.live</a>
                     </div>
                   </div>
                   <div className="contact-info-inner flex flex-col gap-4">
-                    <div className="footer-title text-[11px] font-mono font-bold text-white/20 uppercase tracking-[0.4em]">Address</div>
-                    <a href="https://www.google.com/maps/search/?api=1&query=Moratuwa%2C%20Sri%20Lanka" target="_blank" rel="noopener noreferrer" className="footer-contact-address text-xl text-[#858b94] hover:text-white transition-colors leading-tight">
+                    <div className="footer-title text-[11px] font-mono font-bold text-muted uppercase tracking-[0.3em]">Address</div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Moratuwa%2C%20Sri%20Lanka" target="_blank" rel="noopener noreferrer" className="footer-contact-address text-xl text-ink-2 hover:text-accent transition-colors leading-tight">
                       Moratuwa, Sri Lanka
                     </a>
                   </div>
                   <div className="contact-info-inner flex flex-col gap-4">
-                    <div className="footer-title text-[11px] font-mono font-bold text-white/20 uppercase tracking-[0.4em]">Follow Us</div>
-                    <a href="https://www.linkedin.com/company/criti-co" target="_blank" rel="noopener noreferrer" className="contact-link text-xl text-[#858b94] hover:text-white transition-colors">LinkedIn</a>
+                    <div className="footer-title text-[11px] font-mono font-bold text-muted uppercase tracking-[0.3em]">Follow Us</div>
+                    <a href="https://www.linkedin.com/company/criti-co" target="_blank" rel="noopener noreferrer" className="contact-link text-xl text-ink-2 hover:text-accent transition-colors">LinkedIn</a>
                   </div>
                 </div>
 
@@ -129,20 +129,14 @@ export const Footer = () => {
           </div>
         </div>
 
-        {/* Vertical Pipes */}
-        <div className="left-pipe absolute inset-y-0 left-0 w-24 flex gap-4 opacity-10 pointer-events-none px-6">
-          <div className="left-line w-[1px] h-full bg-[#1c2331] shadow-[1.5px_0_#000]"></div>
-          <div className="right-line w-[1px] h-full bg-[#1c2331] shadow-[1.5px_0_#000]"></div>
-        </div>
-        <div className="right-pipe absolute inset-y-0 right-0 w-24 flex flex-row-reverse gap-4 opacity-10 pointer-events-none px-6">
-          <div className="left-line w-[1px] h-full bg-[#1c2331] shadow-[-1.5px_0_#000]"></div>
-          <div className="right-line w-[1px] h-full bg-[#1c2331] shadow-[-1.5px_0_#000]"></div>
-        </div>
-
       </div>
 
       {/* Footer Bottom */}
-      <div className="w-full pt-10 pb-20">
+      <div className="max-w-[1260px] mx-auto px-6 flex flex-col sm:flex-row gap-3 justify-between text-[12px] text-muted border-t border-line pt-6">
+        <span>© {new Date().getFullYear()} CritiCo. Moratuwa, Sri Lanka.</span>
+        <span>Product names and logos are trademarks of their owners. <a href="/privacy-policy" className="text-ink-2 hover:text-accent underline underline-offset-4 decoration-line-strong">Privacy policy</a></span>
+      </div>
+      <div className="w-full pt-6 pb-28" aria-hidden="true">
         <svg
           viewBox="0 0 1209 257"
           className="w-full h-auto select-none pointer-events-none"
@@ -158,7 +152,7 @@ export const Footer = () => {
             fontFamily="Inter, sans-serif"
             fontWeight="700"
             fontSize="180"
-            fill="white" fillOpacity="0.1"
+            fill="#0d1424" fillOpacity="0.05"
           >
             Critico
           </text>

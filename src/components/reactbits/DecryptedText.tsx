@@ -315,17 +315,35 @@ export default function DecryptedText({
       {...animateProps}
       {...props}
     >
-      <span className="sr-only">{displayText}</span>
+      <span className="sr-only">{text}</span>
       <span aria-hidden="true">
-        {displayText.split('').map((char, index) => {
-          const isRevealedOrDone =
-            revealedIndices.has(index) || (!isAnimating && isDecrypted);
-          return (
-            <span key={index} className={isRevealedOrDone ? className : encryptedClassName}>
-              {char}
-            </span>
-          );
-        })}
+        {/* Each word stays whole, and every scrambled glyph sits in a cell the
+            width of the real letter, so decoding never re-wraps or shifts the line. */}
+        {(() => {
+          const out: preact.JSX.Element[] = [];
+          let word: preact.JSX.Element[] = [];
+          const flush = (key: string) => {
+            if (word.length) out.push(<span key={key} className="whitespace-nowrap">{word}</span>);
+            word = [];
+          };
+          text.split('').forEach((orig, index) => {
+            if (orig === ' ') { flush(`w${index}`); out.push(<span key={index}> </span>); return; }
+            const char = displayText[index] ?? orig;
+            const done = revealedIndices.has(index) || (!isAnimating && isDecrypted) || char === orig;
+            word.push(
+              done ? (
+                <span key={index} className={className}>{orig}</span>
+              ) : (
+                <span key={index} className="relative">
+                  <span className="invisible">{orig}</span>
+                  <span className={`absolute left-1/2 top-0 -translate-x-1/2 ${encryptedClassName}`}>{char}</span>
+                </span>
+              )
+            );
+          });
+          flush('wend');
+          return out;
+        })()}
       </span>
     </motion.span>
   );

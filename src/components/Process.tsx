@@ -1,53 +1,74 @@
 import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
-
+import { Search, DraftingCompass, Code2, Gauge, Check, ChevronRight } from "lucide-react";
+import { IconTile, PrimaryLink, useInView } from "./ui";
 
 const steps = [
   {
     number: "Step - 01",
-    icon: "./assets/icon-step-01.svg",
+    Icon: Search,
     title: "Discovery & Consultation",
     desc: "We begin by understanding your business goals, challenges, and where technology or AI can drive measurable impact.",
     listText: "Identify automation opportunities",
-    listItems: ["Discovery", "Planning", "Development", "Optimization", "Review"]
+    kind: "phases" as const,
+    listItems: ["Discovery", "Planning", "Development", "Optimization", "Review"],
   },
   {
     number: "Step - 02",
-    icon: "./assets/icon-step-02.svg",
+    Icon: DraftingCompass,
     title: "Strategy & Blueprint",
     desc: "We create a detailed roadmap outlining software architecture, AI solutions, and seamless integration points.",
     listText: "Build your strategy blueprint",
+    kind: "checklist" as const,
     listItems: [
       "Outline project scope and success metrics",
       "Map AI workflow architecture",
-      "Approve the final implementation plan"
-    ]
+      "Approve the final implementation plan",
+    ],
   },
   {
     number: "Step - 03",
-    icon: "./assets/icon-step-03.svg",
+    Icon: Code2,
     title: "Development & Implementation",
-    desc: "Our engineers and specialists build and deploy your custom solution — engineered for scale and high performance.",
+    desc: "Our engineers and specialists build and deploy your custom solution, engineered for scale and high performance.",
     listText: "Design, build, and test your solution",
-    listItems: ["Our engineers bring the plan to life — developing custom AI agents, automation pipelines, and chat systems. Each component is integrated with your internal tools..."]
+    kind: "text" as const,
+    listItems: ["Our engineers bring the plan to life, developing custom AI agents, automation pipelines, and chat systems. Each component is integrated with your internal tools and tested before it goes live."],
   },
   {
     number: "Step - 04",
-    icon: "./assets/icon-step-04.svg",
+    Icon: Gauge,
     title: "Optimization & Support",
     desc: "After deployment, we monitor performance, refine workflows, and provide ongoing support.",
     listText: "Continuous improvement and support",
-    listItems: ["Task success rate", "Response accuracy", "Processing speed"]
-  }
+    kind: "metrics" as const,
+    listItems: ["Task success rate", "Response accuracy", "Processing speed"],
+  },
 ];
+
+const Metrics = ({ items }: { items: string[] }) => {
+  const [ref, inView] = useInView<HTMLDivElement>(0.5);
+  const widths = [92, 88, 80];
+  return (
+    <div ref={ref} className="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full">
+      {items.map((m, i) => (
+        <div key={m} className="flex flex-col gap-2">
+          <span className="text-[12px] text-muted">{m}</span>
+          <div className="h-1.5 rounded-full bg-[#e6ebf1] overflow-hidden" aria-hidden="true">
+            <div className="h-full rounded-full bg-gradient-to-r from-accent-bright to-accent transition-[width] duration-1000 ease-out"
+                 style={{ width: inView ? `${widths[i]}%` : "8%", transitionDelay: `${i * 150}ms` }} />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+};
 
 export const Process = () => {
   return (
-    <section id="process" className="step-section py-24 bg-[#0a0d14]">
+    <section id="process" className="step-section py-24 bg-paper">
       <div className="container max-w-[1260px] mx-auto px-6">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.5fr] gap-20 items-start">
-          
-          {/* Left Column: Sticky Info */}
+
           <motion.div
             className="lg:sticky lg:top-32 h-fit max-w-[400px]"
             initial={{ opacity: 0, x: -24 }}
@@ -56,82 +77,66 @@ export const Process = () => {
             transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="space-y-8">
-              <h2 className="text-4xl md:text-5xl font-medium tracking-tight bg-gradient-to-b from-white to-[#858b94] bg-clip-text text-transparent">
+              <h2 className="heading-ink text-4xl md:text-5xl font-medium tracking-tight pb-1">
                 From Strategy to <br /> Scalable Solutions
               </h2>
-              <p className="text-[#858b94] text-lg leading-relaxed">
+              <p className="text-muted text-lg leading-relaxed">
                 A framework that unites human insight with automation to drive growth at every stage.
               </p>
-              <motion.a
-                href="./contact"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="group p-[2px] rounded-[10px] bg-gradient-to-r from-[#60a5fa] via-[#a855f7] to-[#ec4899] inline-block relative overflow-hidden"
-              >
-                <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out rounded-[10px]" />
-                <div className="bg-[#0a0d14] rounded-[8px] px-8 py-4 flex items-center gap-3 relative z-10">
-                  <div className="p-1 rounded-sm bg-white/10 group-hover:bg-white text-white group-hover:text-black transition-colors">
-                    <ArrowUpRight size={14} />
-                  </div>
-                  <div className="button-text font-mono text-[11px] font-bold text-white tracking-widest uppercase">Start a Project</div>
-                </div>
-              </motion.a>
+              <PrimaryLink href="#ready-to-start">Start a Project</PrimaryLink>
             </div>
           </motion.div>
 
-          {/* Right Column: Step List */}
           <div className="flex flex-col gap-14">
             {steps.map((step, i) => (
-              <motion.div 
-                key={i}
+              <motion.div
+                key={step.number}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-100px" }}
                 transition={{ duration: 0.7, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
-                whileHover={{ y: -3, borderColor: "rgba(96,165,250,0.2)" }}
-                className="step-item p-[0.375rem] rounded-[24px] bg-[#0a0d14] border border-[#858b9433] shadow-[0_0_0_6px_#161920] cursor-default"
+                className="frame"
               >
-                <div className="step-item-inner bg-gradient-to-b from-[#1c1f26] to-[#0a0d14] rounded-[18px] overflow-hidden">
-                  {/* Top Content */}
-                  <div className="step-item-top p-10 flex flex-col gap-5">
+                <div className="frame-inner overflow-hidden">
+                  <div className="p-6 sm:p-10 flex flex-col gap-5">
                     <div className="flex items-center gap-4">
-                      <div className="w-9 h-9 rounded-xl bg-[#11141b] border border-white/5 flex items-center justify-center">
-                        <img src={step.icon} className="w-5 h-5" alt="" />
-                      </div>
-                      <div className="step-text font-mono text-[11px] text-[#858b94] uppercase tracking-wider underline underline-offset-8 decoration-white/10">
-                        [ {step.number} ]
-                      </div>
+                      <IconTile size={44}><step.Icon size={20} strokeWidth={1.6} /></IconTile>
+                      <div className="font-mono text-[11px] text-muted uppercase tracking-wider">[ {step.number} ]</div>
                     </div>
-                    <h3 className="step-title text-2xl text-white font-medium">{step.title}</h3>
-                    <p className="step-description text-[#858b94] leading-relaxed italic">{step.desc}</p>
+                    <h3 className="text-2xl text-ink font-medium">{step.title}</h3>
+                    <p className="text-muted leading-relaxed">{step.desc}</p>
                   </div>
 
-                  {/* Bottom Content / Drawer */}
-                  <div className="step-item-bottom p-8 md:px-10 border-t border-[#1c1f26] relative bg-[#0a0d14]/40">
-                    <div className="step-list-icon-wrap absolute -top-4 right-10 w-8 h-8 rounded-full bg-gradient-to-b from-[#1c1f26] to-[#0a0d14] border border-[#1c1f26] flex items-center justify-center shadow-lg">
-                      <img src="./assets/icon-4.svg" alt="" className="w-3.5 h-3.5" />
-                    </div>
-                    <div className="step-list-text text-[13px] font-medium bg-gradient-to-r from-white to-[#858b94] bg-clip-text text-transparent uppercase tracking-wider mb-6">
+                  <div className="p-6 sm:p-8 md:px-10 border-t border-line relative bg-[#f8fafc]">
+                    <span className="absolute -top-4 right-10 w-8 h-8 rounded-full bg-white border border-line flex items-center justify-center shadow-sm text-accent" aria-hidden="true">
+                      <step.Icon size={14} strokeWidth={1.75} />
+                    </span>
+                    <div className="text-[13px] font-semibold text-ink-2 uppercase tracking-wider mb-5">
                       {step.listText}
                     </div>
-                    
-                    <div className="step-list flex flex-wrap items-center gap-x-4 gap-y-3">
-                      {step.listItems.map((item, idx) => (
-                        <div key={idx} className="flex items-center gap-3">
-                          {idx > 0 && idx < step.listItems.length && step.listItems.length > 3 && (
-                             <img src="./assets/icon-3.svg" className="w-2.5 h-2.5 opacity-30" alt="" />
-                          )}
-                          {step.listItems.length === 3 ? (
-                            <div className="flex items-start gap-3 w-full">
-                               <img src="./assets/icon-3.svg" className="w-2.5 h-2.5 mt-1.5 opacity-50" alt="" />
-                               <span className="text-[12px] text-[#858b94] leading-relaxed">{item}</span>
-                            </div>
-                          ) : (
-                            <span className="text-[12px] text-[#858b94] leading-relaxed">{item}</span>
-                          )}
-                        </div>
-                      ))}
-                    </div>
+
+                    {step.kind === "phases" && (
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-2">
+                        {step.listItems.map((item, idx) => (
+                          <div key={item} className="flex items-center gap-2">
+                            {idx > 0 && <ChevronRight size={12} className="text-[#b6bfcc]" aria-hidden="true" />}
+                            <span className={`text-[12px] px-2.5 py-1 rounded-full border ${idx === 0 ? "bg-accent-soft border-[#b9d3ef] text-accent" : "bg-white border-line text-muted"}`}>{item}</span>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                    {step.kind === "checklist" && (
+                      <ul className="flex flex-col gap-2.5">
+                        {step.listItems.map((item) => (
+                          <li key={item} className="flex items-start gap-3">
+                            <span className="mt-0.5 w-[18px] h-[18px] rounded-full bg-accent-soft text-accent flex items-center justify-center flex-none"><Check size={11} strokeWidth={3} /></span>
+                            <span className="text-[13px] text-ink-2 leading-relaxed">{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    {step.kind === "text" && <p className="text-[13px] text-ink-2 leading-relaxed">{step.listItems[0]}</p>}
+                    {step.kind === "metrics" && <Metrics items={step.listItems} />}
                   </div>
                 </div>
               </motion.div>

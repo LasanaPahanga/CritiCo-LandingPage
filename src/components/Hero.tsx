@@ -1,12 +1,12 @@
 import { motion } from "framer-motion";
-import { ArrowUpRight, ChevronDown } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { useRef, useState, useEffect } from "preact/hooks";
+import { PrimaryLink } from "./ui";
 import BlurText from "./reactbits/BlurText";
 import RotatingText from "./reactbits/RotatingText";
 import DecryptedText from "./reactbits/DecryptedText";
 
 export const Hero = () => {
-  const videoRef = useRef<HTMLVideoElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
   const [isHovered, setIsHovered] = useState(false);
@@ -25,7 +25,7 @@ export const Hero = () => {
   return (
     <section
       ref={sectionRef}
-      className="relative min-h-[90vh] flex flex-col items-center justify-center pt-20 pb-20 overflow-hidden bg-[#0a0d14]"
+      className="relative min-h-[90vh] flex flex-col items-center justify-center pt-20 pb-28 overflow-hidden bg-paper"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
@@ -38,29 +38,18 @@ export const Hero = () => {
           top: mousePos.y - 200,
           width: 400,
           height: 400,
-          background: "radial-gradient(circle, rgba(96,165,250,0.08) 0%, transparent 70%)",
+          background: "radial-gradient(circle, rgba(42,143,212,0.12) 0%, transparent 70%)",
           borderRadius: "50%",
           filter: "blur(20px)",
           transition: "left 0.15s ease-out, top 0.15s ease-out, opacity 0.5s",
         }}
       />
 
-      {/* Background Video Layer */}
-      <div className="absolute inset-0 z-0">
-        <video
-          ref={videoRef}
-          autoPlay
-          muted
-          loop
-          playsInline
-          poster="./assets/hero_bg_poster.jpg"
-          className="w-full h-full object-cover opacity-60"
-        >
-          <source src="./assets/hero_bg_video.mp4" type="video/mp4" />
-          <source src="./assets/hero_bg_video.webm" type="video/webm" />
-        </video>
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0a0d14] via-transparent to-[#0a0d14]"></div>
-        <div className="absolute inset-0 bg-[#0a0d14]/40"></div>
+      {/* Light ground: a faint engineering grid fading out from a soft blue light */}
+      <div className="absolute inset-0 z-0" aria-hidden="true">
+        <div className="absolute inset-0 [background-image:linear-gradient(#e3e8f0_1px,transparent_1px),linear-gradient(90deg,#e3e8f0_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_40%,#000_30%,transparent_80%)] opacity-70"></div>
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_45%_at_50%_0%,rgba(42,143,212,0.16),transparent_70%)]"></div>
+        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-paper"></div>
       </div>
 
       {/* Main Container */}
@@ -73,7 +62,7 @@ export const Hero = () => {
           transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
           className="mb-16 mt-0 md:mt-[-5vh] flex justify-center w-full"
         >
-          <img src="./assets/critico.svg" alt="Critico" className="w-[180px] h-[40px] brightness-125 mx-auto" />
+          <img src="/assets/critico-logo.svg" alt="CritiCo" width="180" height="51" className="w-[180px] h-auto mx-auto" />
         </motion.div>
 
         {/* Pre-title — DecryptedText: scrambled chars resolve left-to-right on view */}
@@ -83,7 +72,7 @@ export const Hero = () => {
           transition={{ delay: 0.4, duration: 1 }}
           className="flex items-center w-full max-w-[800px] mb-12"
         >
-          <div className="flex-1 h-[1px] bg-[#1c1f26] shadow-[0_1.5px_0_#000]"></div>
+          <div className="flex-1 h-[1px] bg-gradient-to-r from-transparent to-[#d3d8e0]"></div>
           <span className="px-6 font-mono text-[10px] md:text-[11px] tracking-[0.3em] uppercase whitespace-nowrap">
             <DecryptedText
               text="Bespoke Engineering for High-Growth Teams"
@@ -91,12 +80,12 @@ export const Hero = () => {
               sequential={true}
               revealDirection="start"
               speed={30}
-              className="text-[#858b94]"
-              encryptedClassName="text-[#60a5fa]/50"
+              className="text-muted"
+              encryptedClassName="text-accent/60"
               parentClassName=""
             />
           </span>
-          <div className="flex-1 h-[1px] bg-[#1c1f26] shadow-[0_1.5px_0_#000]"></div>
+          <div className="flex-1 h-[1px] bg-gradient-to-l from-transparent to-[#d3d8e0]"></div>
         </motion.div>
 
         {/* Title — static lines with RotatingText for the key noun phrase */}
@@ -104,7 +93,7 @@ export const Hero = () => {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.6, duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-          className="text-[42px] md:text-[62px] font-medium leading-[1.2] text-center max-w-[900px] mb-8 tracking-[-0.02em] text-white"
+          className="text-[42px] md:text-[62px] font-medium leading-[1.2] text-center max-w-[900px] mb-8 tracking-[-0.02em] text-ink"
         >
           <h1>
             {/* One readable sentence for search engines and screen readers;
@@ -119,7 +108,7 @@ export const Hero = () => {
               <RotatingText
                 texts={["Custom Software", "AI Systems", "Automation Tools", "Bespoke Platform"]}
                 mainClassName="inline-flex items-center justify-center"
-                elementLevelClassName="bg-gradient-to-r from-[#60a5fa] to-[#a855f7] bg-clip-text text-transparent"
+                elementLevelClassName="bg-gradient-to-r from-[#2a8fd4] to-[#2c44a8] bg-clip-text text-transparent"
                 rotationInterval={2800}
                 staggerDuration={0.03}
                 staggerFrom="center"
@@ -145,7 +134,7 @@ export const Hero = () => {
             delay={60}
             stepDuration={0.3}
             direction="bottom"
-            className="text-[#858b94] text-lg md:text-xl text-center max-w-[620px] leading-[1.4] justify-center"
+            className="text-muted text-lg md:text-xl text-center max-w-[620px] leading-[1.4] justify-center"
           />
         </motion.div>
 
@@ -156,20 +145,7 @@ export const Hero = () => {
           transition={{ delay: 1, duration: 1 }}
           className="flex flex-col sm:flex-row items-center gap-6 mb-10"
         >
-          <motion.a
-            href="#ready-to-start"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="group p-[2px] rounded-[10px] bg-gradient-to-r from-[#60a5fa] via-[#a855f7] to-[#ec4899] relative overflow-hidden"
-          >
-            <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out rounded-[10px]" />
-            <div className="bg-[#0a0d14] rounded-[8px] px-8 py-4 flex items-center gap-3 relative z-10">
-              <div className="p-1 rounded-sm bg-white/10 group-hover:bg-white text-white group-hover:text-black transition-colors duration-200">
-                <ArrowUpRight size={14} />
-              </div>
-              <span className="font-mono text-[13px] font-bold tracking-widest text-white uppercase">Start a Project</span>
-            </div>
-          </motion.a>
+          <PrimaryLink href="#ready-to-start">Start a Project</PrimaryLink>
         </motion.div>
 
         {/* Subtext */}
@@ -177,7 +153,7 @@ export const Hero = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.2, duration: 1 }}
-          className="font-mono text-[9px] text-[#858b94] uppercase tracking-widest opacity-60"
+          className="font-mono text-[10px] text-muted uppercase tracking-widest"
         >
           From initial concept to full-scale deployment.
         </motion.div>
@@ -194,7 +170,7 @@ export const Hero = () => {
           animate={{ y: [0, 6, 0] }}
           transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
         >
-          <ChevronDown size={16} className="text-[#858b94] opacity-40" />
+          <ChevronDown size={16} className="text-muted opacity-60" />
         </motion.div>
       </motion.div>
     </section>
