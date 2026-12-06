@@ -93,7 +93,7 @@ export const Footer = () => {
 
                 {/* Brand & Newsletter Column */}
                 <div className="footer-about-info flex flex-col gap-10">
-                  <img src="./assets/footer_logo.svg" className="w-[42px] h-auto" alt="Footer Logo" />
+                  <img src="./assets/footer_logo.svg" className="w-[42px] h-auto" alt="CritiCo" />
                   <div className="subscribe-wrap flex flex-col gap-6">
                     <h2 className="subscribe-title text-2xl font-medium text-white tracking-tight">Stay Ahead of the Curve</h2>
                     <NewsletterForm />
