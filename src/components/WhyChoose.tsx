@@ -147,12 +147,12 @@ const Composer = () => {
                 onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendOwn(); } }}
                 rows={5}
                 placeholder="Describe what you want to build…"
-                className="w-full resize-none bg-transparent text-[15px] text-ink leading-relaxed placeholder:text-muted/70 focus:outline-none"
+                className="w-full resize-none bg-transparent text-[15px] text-ink leading-relaxed placeholder:text-muted/70"
               />
             </label>
           ) : !showingAnswer ? (
             <button type="button" onClick={() => { setUserMode(true); setDraft(""); }}
-                    className="block w-full text-left text-[15px] text-ink-2 leading-relaxed cursor-text focus-visible:outline-none"
+                    className="block w-full text-left text-[15px] text-ink-2 leading-relaxed cursor-text rounded-lg"
                     aria-label="Write your own question">
               <span aria-hidden="true">{promptText}</span>
               {phase === "typing" && <span className="caret" aria-hidden="true" />}
@@ -202,7 +202,7 @@ const Composer = () => {
               type="button"
               onClick={sendOwn}
               aria-label="Send this question to the CritiCo team"
-              className={`w-11 h-11 rounded-full flex items-center justify-center text-white bg-gradient-to-b from-[#2a86d0] to-[#1f62b8] shadow-[0_8px_18px_-8px_rgba(31,98,184,0.8)] transition-transform duration-200 hover:-translate-y-0.5 active:scale-95 ${phase === "thinking" && !userMode ? "scale-90" : ""}`}
+              className={`w-12 h-12 rounded-full flex items-center justify-center text-white bg-gradient-to-b from-[#1f72c2] to-[#1a56a8] shadow-[0_8px_18px_-8px_rgba(31,98,184,0.8)] transition-transform duration-200 hover:-translate-y-0.5 active:scale-95 ${phase === "thinking" && !userMode ? "scale-90" : ""}`}
             >
               <ArrowUp size={17} strokeWidth={2.25} />
             </button>
@@ -270,7 +270,7 @@ export const WhyChoose = () => {
         >
           <div className="pre-title-wrap flex items-center gap-4">
             <div className="pre-title-line" />
-            <ShinyText text="WHY CHOOSE US" speed={4} color="#5d6678" shineColor="#2a8fd4" className="font-mono text-[11px] tracking-[0.3em] uppercase" />
+            <ShinyText text="WHY CHOOSE US" speed={4} color="#4b5565" shineColor="#2a8fd4" className="font-mono text-[11px] tracking-[0.3em] uppercase" />
             <div className="pre-title-line" />
           </div>
           <h2 className="heading-ink text-4xl md:text-5xl font-medium tracking-tight max-w-3xl pb-1">

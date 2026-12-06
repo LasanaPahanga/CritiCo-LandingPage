@@ -2,7 +2,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "preact/hooks";
 import { ArrowUpRight, CheckCircle } from "lucide-react";
 
-const field = "w-full bg-white border border-line rounded-xl py-3.5 px-5 text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-accent focus:ring-4 focus:ring-accent/10 transition disabled:opacity-60";
+const field = "w-full bg-white border border-line rounded-xl py-3.5 px-5 text-sm text-ink placeholder:text-muted/60 focus:border-accent focus:ring-4 focus:ring-accent/10 transition disabled:opacity-60";
 const label = "block text-[12px] font-medium text-ink-2 mb-1.5 text-left";
 import DecryptedText from "./reactbits/DecryptedText";
 import ShinyText from "./reactbits/ShinyText";
@@ -156,9 +156,9 @@ export const CTAReady = () => {
                   className={`${field} resize-none`}
                 /></label>
 
-                {state === "error" && (
-                  <p role="alert" className="text-[13px] text-signal pl-1">{errorMsg}</p>
-                )}
+                <p role="status" className={state === "error" ? "text-[13px] text-signal pl-1" : "sr-only"}>
+                  {state === "loading" ? "Sending your message…" : state === "error" ? errorMsg : ""}
+                </p>
 
                 <button
                   type="submit"

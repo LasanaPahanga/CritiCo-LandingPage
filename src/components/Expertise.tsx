@@ -460,7 +460,7 @@ export const Expertise = () => {
         >
           <div className="flex items-center gap-4 mb-6">
             <div className="pre-title-line" />
-            <ShinyText text="EXPERTISE & CAPABILITIES" speed={4} color="#5d6678" shineColor="#2a8fd4" className="font-mono text-[11px] tracking-[0.25em] uppercase font-medium" />
+            <ShinyText text="EXPERTISE & CAPABILITIES" speed={4} color="#4b5565" shineColor="#2a8fd4" className="font-mono text-[11px] tracking-[0.25em] uppercase font-medium" />
             <div className="pre-title-line" />
           </div>
           <h2 className="heading-ink text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight pb-1">
@@ -507,7 +507,7 @@ export const Expertise = () => {
               <Spotlight className="frame-inner p-6 sm:p-8" spotlightColor={SPOT}>
                 <div className="flex items-center justify-between mb-5">
                   <h3 className="text-xl text-ink font-medium">Autonomous Support Agent</h3>
-                  <span className="flex items-center gap-1.5 text-[10px] font-mono text-ok"><span className="live-dot" />Online</span>
+                  <span className="flex items-center gap-1.5 text-[10px] font-mono text-ok-ink"><span className="live-dot" />Online</span>
                 </div>
                 <ChatVisual />
               </Spotlight>

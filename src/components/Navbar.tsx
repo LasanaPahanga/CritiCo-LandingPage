@@ -59,7 +59,7 @@ export const Navbar = () => {
                 href={link.href}
                 className={`nav-link whitespace-nowrap transition-all duration-200 ${
                   activeSection === link.id
-                    ? "bg-[#eef2f7] text-ink"
+                    ? "bg-accent-soft text-accent shadow-[inset_0_0_0_1px_#c9dcf2]"
                     : "text-muted hover:text-ink"
                 }`}
               >
@@ -70,7 +70,7 @@ export const Navbar = () => {
 
           {/* Logo (Centered) */}
           <div className="absolute left-1/2 -translate-x-1/2 bottom-[10%] z-20">
-            <a href="/" aria-label="CritiCo home" className="relative block w-20 h-10">
+            <a href="/" aria-label="CritiCo home" className="relative block w-20 h-11">
                <div className="brand-bg-inner-wrap">
                   <div className="nav-brand-wrap">
                      <img src="/assets/critico-mark.svg" width="34" height="41" className="w-[34px] h-[41px] object-contain" alt="CritiCo" />
@@ -87,7 +87,7 @@ export const Navbar = () => {
                 href={link.href}
                 className={`nav-link whitespace-nowrap transition-all duration-200 ${
                   activeSection === link.id
-                    ? "bg-[#eef2f7] text-ink"
+                    ? "bg-accent-soft text-accent shadow-[inset_0_0_0_1px_#c9dcf2]"
                     : "text-muted hover:text-ink"
                 }`}
               >

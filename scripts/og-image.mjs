@@ -25,7 +25,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" v
   <g transform="translate(88 84) scale(2.4)">${logo}</g>
   <text x="96" y="330" font-family="Liberation Sans, Arial, sans-serif" font-size="68" font-weight="700" fill="#0d1424">Custom Software &amp;</text>
   <text x="96" y="412" font-family="Liberation Sans, Arial, sans-serif" font-size="68" font-weight="700" fill="url(#accent)">AI Engineering</text>
-  <text x="96" y="490" font-family="Liberation Sans, Arial, sans-serif" font-size="30" fill="#5d6678">For high-growth teams. You own 100% of the code.</text>
+  <text x="96" y="490" font-family="Liberation Sans, Arial, sans-serif" font-size="30" fill="#4b5565">For high-growth teams. You own 100% of the code.</text>
   <text x="96" y="560" font-family="Liberation Mono, monospace" font-size="24" fill="#1f6cc2">critico.live</text>
 </svg>`
 

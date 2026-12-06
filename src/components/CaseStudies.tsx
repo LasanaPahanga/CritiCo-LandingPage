@@ -191,18 +191,17 @@ export const CaseStudies = () => {
         </div>
 
         {/* Dot Navigation */}
-        <div className="flex justify-center items-center gap-2 mt-10 px-4">
+        <div className="flex justify-center items-center gap-0 mt-8 px-4">
           {cases.map((_, i) => (
             <button
               key={i}
               onClick={() => goTo(i)}
               aria-label={`Go to case study ${i + 1}`}
-              className={`h-[3px] rounded-full relative before:absolute before:-inset-x-1 before:-inset-y-5 before:content-[''] transition-all duration-400 ${
-                i === currentIndex
-                  ? 'w-8 bg-accent'
-                  : 'w-3 bg-[#cfd6e0] hover:bg-[#aab5c4]'
-              }`}
-            />
+              className="w-11 h-11 flex items-center justify-center group"
+              aria-current={i === currentIndex ? "true" : undefined}
+            >
+              <span className={`h-[3px] rounded-full transition-all duration-300 ${i === currentIndex ? 'w-8 bg-accent' : 'w-3 bg-[#cfd6e0] group-hover:bg-[#aab5c4]'}`} />
+            </button>
           ))}
         </div>
 

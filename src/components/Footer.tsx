@@ -45,9 +45,9 @@ const NewsletterForm = () => {
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-3">
+      <label htmlFor="newsletter-email" className="block text-[12px] font-medium text-ink-2">Email address</label>
       <div className="form-subscribe-wrap relative max-w-sm">
         <div className="relative flex items-center">
-          <label htmlFor="newsletter-email" className="sr-only">Email address</label>
           <input
             id="newsletter-email"
             name="email"
@@ -58,13 +58,13 @@ const NewsletterForm = () => {
             required
             disabled={state === "loading"}
             placeholder="Enter email address"
-            className="w-full bg-white border border-line rounded-xl py-4 pl-6 pr-16 text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-accent focus:ring-4 focus:ring-accent/10 transition disabled:opacity-60"
+            className="w-full bg-white border border-line rounded-xl py-[1.05rem] pl-6 pr-16 text-sm text-ink placeholder:text-muted/60 focus:border-accent focus:ring-4 focus:ring-accent/10 transition disabled:opacity-60"
           />
           <button
             type="submit"
             disabled={state === "loading"}
             aria-label="Subscribe"
-            className="absolute right-2 top-2 bottom-2 w-12 bg-gradient-to-b from-[#2a86d0] to-[#1f62b8] hover:brightness-110 active:scale-95 rounded-lg flex items-center justify-center transition group disabled:opacity-60 text-white"
+            className="absolute right-1.5 top-1.5 bottom-1.5 w-12 bg-gradient-to-b from-[#1f72c2] to-[#1a56a8] hover:brightness-110 active:scale-95 rounded-lg flex items-center justify-center transition group disabled:opacity-60 text-white"
           >
             {state === "loading" ? (
               <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
@@ -74,9 +74,9 @@ const NewsletterForm = () => {
           </button>
         </div>
       </div>
-      {state === "error" && (
-        <p role="alert" className="text-[12px] text-signal pl-1">{errorMsg}</p>
-      )}
+      <p role="status" className={state === "error" ? "text-[12px] text-signal pl-1" : "sr-only"}>
+        {state === "loading" ? "Subscribing…" : state === "error" ? errorMsg : ""}
+      </p>
     </form>
   );
 };
@@ -107,20 +107,20 @@ export const Footer = () => {
                 <div className="footer-contact-info flex flex-col gap-10">
                   <div className="contact-info-inner flex flex-col gap-4">
                     <div className="footer-title text-[11px] font-mono font-bold text-muted uppercase tracking-[0.3em]">Contact Info</div>
-                    <div className="contact-links-wrap flex flex-col gap-2">
-                      <a href="tel:+94740224877" className="contact-link text-xl text-ink-2 hover:text-accent transition-colors">+94 74 022 4877</a>
-                      <a href="mailto:hello@critico.live" className="contact-link text-xl text-ink-2 hover:text-accent transition-colors">hello@critico.live</a>
+                    <div className="contact-links-wrap flex flex-col gap-1">
+                      <a href="tel:+94740224877" className="contact-link inline-flex items-center min-h-[44px] text-xl text-ink-2 hover:text-accent transition-colors">+94 74 022 4877</a>
+                      <a href="mailto:hello@critico.live" className="contact-link inline-flex items-center min-h-[44px] text-xl text-ink-2 hover:text-accent transition-colors">hello@critico.live</a>
                     </div>
                   </div>
                   <div className="contact-info-inner flex flex-col gap-4">
                     <div className="footer-title text-[11px] font-mono font-bold text-muted uppercase tracking-[0.3em]">Address</div>
-                    <a href="https://www.google.com/maps/search/?api=1&query=Moratuwa%2C%20Sri%20Lanka" target="_blank" rel="noopener noreferrer" className="footer-contact-address text-xl text-ink-2 hover:text-accent transition-colors leading-tight">
+                    <a href="https://www.google.com/maps/search/?api=1&query=Moratuwa%2C%20Sri%20Lanka" target="_blank" rel="noopener noreferrer" className="footer-contact-address inline-flex items-center min-h-[44px] text-xl text-ink-2 hover:text-accent transition-colors leading-tight">
                       Moratuwa, Sri Lanka
                     </a>
                   </div>
                   <div className="contact-info-inner flex flex-col gap-4">
                     <div className="footer-title text-[11px] font-mono font-bold text-muted uppercase tracking-[0.3em]">Follow Us</div>
-                    <a href="https://www.linkedin.com/company/criti-co" target="_blank" rel="noopener noreferrer" className="contact-link text-xl text-ink-2 hover:text-accent transition-colors">LinkedIn</a>
+                    <a href="https://www.linkedin.com/company/criti-co" target="_blank" rel="noopener noreferrer" className="contact-link inline-flex items-center min-h-[44px] text-xl text-ink-2 hover:text-accent transition-colors">LinkedIn</a>
                   </div>
                 </div>
 

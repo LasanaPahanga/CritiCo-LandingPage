@@ -2,6 +2,9 @@
 
 html {
   scroll-behavior: smooth;
+  /* the nav is fixed to the bottom: keep focused and linked items clear of it */
+  scroll-padding-bottom: 140px;
+  scroll-padding-top: 24px;
 }
 
 /* Light theme tokens. Accent colours come from the CritiCo mark:
@@ -14,13 +17,14 @@ html {
   --line-strong: #d3d8e0;
   --ink: #0d1424;
   --ink-2: #344054;
-  --muted: #5d6678;
+  --muted: #4b5565;
   --accent: #1f6cc2;
   --accent-bright: #2a8fd4;
   --accent-deep: #2c44a8;
   --accent-soft: #e8f1fb;
   --signal: #d6142d;
   --ok: #12a150;
+  --ok-ink: #0b7a3b;
 
   --gap--gap-3: 10px;
   --gap--gap-5: 20px;
@@ -36,7 +40,7 @@ html {
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   --color-ink: #0d1424;
   --color-ink-2: #344054;
-  --color-muted: #5d6678;
+  --color-muted: #4b5565;
   --color-line: #e4e7ec;
   --color-line-strong: #d3d8e0;
   --color-paper: #f6f7f9;
@@ -46,6 +50,7 @@ html {
   --color-accent-soft: #e8f1fb;
   --color-signal: #d6142d;
   --color-ok: #12a150;
+  --color-ok-ink: #0b7a3b;
 }
 
 body {
@@ -61,9 +66,8 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent) !important;
   outline-offset: 3px;
-  border-radius: 6px;
 }
 
 .container {
@@ -152,7 +156,7 @@ body {
   gap: 0.75rem;
   padding: 0.95rem 1.75rem;
   border-radius: 10px;
-  background: linear-gradient(180deg, #2a86d0, #1f62b8);
+  background: linear-gradient(180deg, #1f72c2, #1a56a8);
   color: #fff;
   font-family: var(--font-mono);
   font-size: 13px;
@@ -215,6 +219,10 @@ body {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   z-index: 10; width: 100%; max-width: 340px;
 }
+@media (max-width: 640px) {
+  .tech-stack-cta { position: relative; top: auto; left: auto; transform: none; margin: 24px auto 0; z-index: 10; }
+  .tech-stack-content-overlay { background: linear-gradient(90deg, var(--bg), transparent 18%, transparent 82%, var(--bg)); }
+}
 .tech-stack-info-text { font-size: 0.875rem; color: var(--muted); text-align: center; margin-top: 2rem; }
 
 /* ---------- Navbar ---------- */
@@ -230,7 +238,7 @@ body {
   padding: 0.5rem 0.875rem;
   transition: all 0.25s ease-in-out;
 }
-.nav-link:hover, .nav-link.active { background-color: var(--surface-2); color: var(--ink); }
+.nav-link:hover { background-color: var(--surface-2); color: var(--ink); }
 
 .brand-bg-inner-wrap {
   border-radius: 100%;
