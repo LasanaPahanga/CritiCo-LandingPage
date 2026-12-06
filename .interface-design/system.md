@@ -1,215 +1,65 @@
 # CritiCo — Interface Design System
 
-## Product Context
+## Direction
 
-**Product:** CritiCo — bespoke software agency landing page
-**Visitor:** Technical founder, CTO, or engineering lead evaluating a software partner
-**Their job:** Decide if this team can handle serious, high-stakes engineering work
-**Emotional register:** Cold confidence — a trading floor at night. Dense, precise, no fluff.
+- **Product:** a Sri Lankan engineering studio that builds custom software, AI agents and automation for growing businesses.
+- **Visitor:** a founder, CTO or operations lead deciding whether this team can handle serious engineering work.
+- **Character:** exact, engineered, quietly confident.
+- **World:** engineering drawings. Cool paper surfaces, ink text, one cobalt accent.
+- **Moments:** the hero's sprint review panel (what clients see every two weeks) and the code card in Services. Chrome stays quiet around them.
+- **Signature:** numbered mono section labels (`01 — Services`), like reference numbers on a drawing sheet. Use them only on section headers.
 
----
+## Tokens
 
-## Color System
+All tokens live in `src/index.css` under `@theme` and are used as Tailwind classes (`bg-paper`, `text-ink-2`, `border-line`…).
 
-### Foundation
-| Token | Value | Role |
+| Token | Value | Use |
 |---|---|---|
-| `--color--dark` | `#0a0d14` | Page background, deepest surface |
-| `--color--gray-1` | `#161920` | Card fill, elevated surface |
-| `--color--gray-2` | `#1c1f26` | Border, hover state, subtle divider |
-| `--color--gray-6` | `#1c2331` | Section dividers, hairlines |
+| `paper` | `#f6f7f9` | Page background |
+| `surface` | `#ffffff` | Cards, alternating sections |
+| `raised` | `#eef0f4` | Inputs, inner panels, active nav item |
+| `ink` | `#111827` | Primary text, primary buttons |
+| `ink-2` | `#4b5565` | Secondary text, body copy |
+| `ink-3` | `#667085` | Muted: meta, captions, icons only |
+| `line` / `line-strong` | ink at 8% / 14% | Hairlines and control borders |
+| `accent` | `#1f4fd1` | Section index numbers, links, the contact submit button, one highlight per component |
+| `positive`, `caution`, `negative` | `#16a34a`, `#b45309`, `#dc2626` | Status only, with `-soft` backgrounds |
 
-### Text
-| Token | Value | Role |
-|---|---|---|
-| White | `#ffffff` | Primary headings |
-| `--color--gray-3` | `#858b94` | Body copy, labels, secondary text |
-| `--color--gray-4` | `#bdbbbb` | Tertiary text |
-| `--color--gray-5` | `#edf0f5` | Light emphasis text |
+No hue-to-hue gradients, gradient text, glows or coloured shadows.
 
-### Accent Gradient
-Single gradient across all interactive/branded elements:
-```css
-linear-gradient(90deg, #60a5fa, #a855f7 35%, #ec4899 70%, #ec4899)
-```
-- `#60a5fa` — Electric blue (start)
-- `#a855f7` — Purple (mid)
-- `#ec4899` — Hot pink/rose (end)
+## Type
 
-Used as: button border wrapper, logo ring, blur glows, selection highlight, horizontal divider accents.
+- **Inter** for everything; **JetBrains Mono** for section labels, meta and code.
+- Weights 400 and 500 only (600 is loaded but reserved).
+- Sentence case everywhere; no uppercase tracked labels.
+- Hero 40/56px, section titles 32/40px, card titles 20px, body 15–17px, meta 12px.
+- Negative tracking only on text 20px and up. Numbers use `.tabular`.
 
-**Never** use these colors flat — always as gradient stops or with blur/glow treatment.
+## Layout and spacing
 
-### Heading Gradient
-```css
-background: linear-gradient(to bottom, #ffffff, #858b94);
-```
-Section headings fade white-to-gray vertically, adding depth without color noise.
+- 4px grid. Container `max-w-[1200px] px-6 md:px-8` (`Container` in `src/components/ui.tsx`).
+- Sections `py-24 md:py-32`, alternating `paper` and `surface` backgrounds with a hairline between.
+- Two-column sections use `grid-cols-1 lg:grid-cols-[...]`. Always set `grid-cols-1` on mobile so long content can't widen the page.
+- Cards: `rounded-2xl` (16), `p-6`, `border-line`, `shadow-card`. Inner panels `rounded-xl` (12). Controls `rounded-lg` (8).
 
----
+## Components (`src/components/ui.tsx`)
 
-## Typography
+- `SectionHeader` / `SectionLabel`: the numbered label, title and intro.
+- `Button`: `primary` (ink fill) or `secondary` (surface + hairline), `md` 48px or `sm` 36px tall.
+- `Card`: the plain raised card.
 
-### Typefaces
-| Face | Use |
-|---|---|
-| **Inter** | All body copy, nav links, descriptions, card text |
-| **JetBrains Mono** | Pre-titles, mono labels, button text (uppercase), subtext chrome |
+## Icons
 
-### Scale & Patterns
-| Pattern | Size | Treatment |
-|---|---|---|
-| Hero heading | 42px / 62px (responsive) | `font-medium`, `tracking-[-0.02em]` |
-| Section heading | 36px / 48px | `font-medium`, gradient text |
-| Body large | 18px / 20px | `text-[#858b94]`, `leading-[1.4]` |
-| Body base | 14–16px | `text-[#858b94]` |
-| Pre-title | 10–11px | Mono, uppercase, `tracking-[0.3em]`, `#858b94` |
-| Subtext chrome | 9px | Mono, uppercase, `tracking-widest`, `opacity-60` |
+lucide-react, 16–20px, stroke 1.5, coloured with `text-ink-3` or `text-ink-2`. Tool logos are self-hosted in `public/assets/stack/` and shown in greyscale.
 
-### Pre-title Pattern
-```tsx
-<div className="flex items-center gap-4">
-  <div className="w-12 h-[1px] bg-[#1c1f26]"></div>
-  <span className="font-mono text-[11px] tracking-[0.3em] text-[#858b94] uppercase">SECTION LABEL</span>
-  <div className="w-12 h-[1px] bg-[#1c1f26]"></div>
-</div>
-```
+## Motion
 
----
+- One easing curve (`ease-out` = `cubic-bezier(0.22, 1, 0.36, 1)`).
+- Hover and press: 150ms colour or background changes, press scales to 0.98.
+- One entrance on load (`animate-enter` on the hero). No looping or scroll-triggered animation.
+- Transition named properties only, never `transition-all`, width or height.
 
-## Depth & Surfaces
+## Pages and SEO
 
-### Elevation Scale
-1. **Page** — `#0a0d14` (base)
-2. **Card fill** — `linear-gradient(180deg, #1c1f26, #0a0d14)` or `#161920`
-3. **Stacked ring** — `shadow-[0_0_0_6px_#161920]` creates layered depth without shadows
-4. **Floating glass** — `backdrop-blur-xl` + `border border-white/10` + `bg-[#11141b]/95`
-
-### Border Treatment
-- Standard: `1px solid #1c1f26` or `border border-white/10`
-- Cards use `border-white/5` to `border-white/10` depending on prominence
-- No hard shadows — use stacked rings or gradient fills for depth
-
----
-
-## Component Patterns
-
-### Button Primary (Gradient Border)
-```tsx
-<a className="p-[2px] rounded-[10px] bg-gradient-to-r from-[#60a5fa] via-[#a855f7] to-[#ec4899]">
-  <div className="bg-[#0a0d14] rounded-[8px] px-8 py-4 flex items-center gap-3">
-    {/* content */}
-  </div>
-</a>
-```
-1px gradient wrapper + dark fill. The gradient *is* the border.
-
-### Button Small (Mono)
-```tsx
-<button className="button-primary button-small button-small-2">
-  <div className="button-primary-inner">
-    <span className="button-text font-mono uppercase tracking-[0.05em]">Label</span>
-  </div>
-</button>
-```
-
-### Tech/Tag Pill
-```tsx
-<div className="tech-stack-item">
-  {/* gradient(180deg, #1c1f26, #0a0d14), border #1c1f26, rounded-[30px] */}
-</div>
-```
-
-### Card with Glow Overlay
-For centered CTA over blurred background:
-```tsx
-<div className="relative">
-  <div className="absolute inset-0 bg-gradient-to-r from-[#60a5fa] via-[#a855f7] to-[#ec4899] blur-[25px]"></div>
-  <div className="relative z-10">{/* content */}</div>
-</div>
-```
-
----
-
-## Spacing
-
-| Token | Value |
-|---|---|
-| `--gap--gap-3` | 10px |
-| `--gap--gap-5` | 20px |
-| `--gap--gap-8` | 40px |
-| `--gap--gap-11` | 80px |
-| `--gap--gap-14` | 120px |
-
-- Container: `max-w-[1260px]`, `px-6` (mobile: `px-5`)
-- Section top: `padding-top: 120px`
-- Section title spacing: `padding-bottom: 40px` (default), `80px` (prominent)
-
----
-
-## Border Radius
-
-| Use | Value |
-|---|---|
-| Cards, large containers | `1.875rem` (30px) |
-| Buttons | `0.625rem` (10px) |
-| Nav inner | `0.625rem` (10px) |
-| Pill/tag | `100px` (full) |
-| Mobile menu | `20px` |
-
----
-
-## Animation
-
-**Library:** Framer Motion
-
-**Standard ease:** `[0.22, 1, 0.36, 1]` — spring-like, feels physical
-
-**Enter patterns:**
-```tsx
-// Fade + rise (most common)
-initial={{ opacity: 0, y: 20 }}
-whileInView={{ opacity: 1, y: 0 }}
-transition={{ delay: i * 0.1, duration: 1, ease: [0.22, 1, 0.36, 1] }}
-
-// Scale in (hero logo)
-initial={{ opacity: 0, scale: 0.9 }}
-animate={{ opacity: 1, scale: 1 }}
-transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-```
-
-**Hover micro-interactions:**
-- Scale: `hover:scale-105 active:scale-95`
-- Logo ring: `translateY(-10px)` on hover, 0.5s cubic-bezier(.455,.03,.515,.955)
-- Nav links: `bg-[#1c1f26]` fill + white text
-
-**Marquee (tech stack):**
-```css
-animation: marquee 30s linear infinite;
-/* translateX(0) → translateX(-50%) */
-```
-
----
-
-## Navbar (Unique Pattern)
-
-Fixed at **bottom** of viewport — spatial inversion that keeps nav visible without blocking hero. The logo floats above the nav bar via `position: absolute; bottom: 10%; left: 50%; transform: translateX(-50%)` with a gradient ring that hovers upward on interact.
-
----
-
-## Background Treatment
-
-- **Page glow:** `radial-gradient(circle at 50% -10%, rgba(96,165,250,0.08), transparent 80%)` — fixed, subtle blue corona at top
-- **Hero video:** 60% opacity, overlaid with `gradient-to-b from-[#0a0d14] via-transparent to-[#0a0d14]` + `bg-[#0a0d14]/40`
-- **Pattern SVG:** `./assets/bg_pattern.svg` at 30% opacity for section texture
-
----
-
-## Framework & Stack
-
-- **Preact** (React-compatible, `preact/hooks`)
-- **Tailwind CSS v4** (`@import "tailwindcss"`, `@theme` block)
-- **Framer Motion** for animation
-- **Lucide React** for icons
-- **Vite** build tool
-- **TypeScript**
+- `/` and `/privacy-policy` are prerendered at build time (`src/main.tsx`).
+- Per-page title, description, canonical URL and JSON-LD come from `src/seo.ts`. FAQ text lives in `src/content.ts` and feeds both the page and the FAQ structured data.

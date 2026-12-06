@@ -1,202 +1,118 @@
-import { motion } from "framer-motion";
-import { ArrowUpRight, ChevronDown } from "lucide-react";
-import { useRef, useState, useEffect } from "preact/hooks";
-import BlurText from "./reactbits/BlurText";
-import RotatingText from "./reactbits/RotatingText";
-import DecryptedText from "./reactbits/DecryptedText";
+import { Check, GitBranch, Lock } from "lucide-react";
+import { Button, Container, SectionLabel } from "./ui";
 
-export const Hero = () => {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const sectionRef = useRef<HTMLElement>(null);
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
-  const [isHovered, setIsHovered] = useState(false);
+type Status = "shipped" | "review" | "progress" | "planned";
 
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-    const handleMouseMove = (e: MouseEvent) => {
-      const rect = section.getBoundingClientRect();
-      setMousePos({ x: e.clientX - rect.left, y: e.clientY - rect.top });
-    };
-    section.addEventListener("mousemove", handleMouseMove);
-    return () => section.removeEventListener("mousemove", handleMouseMove);
-  }, []);
+const sprintItems: { title: string; detail: string; status: Status }[] = [
+  { title: "Shopify to ERP stock sync", detail: "4 platforms, every 5 min", status: "shipped" },
+  { title: "AI product descriptions", detail: "English and Arabic", status: "review" },
+  { title: "Price discrepancy alerts", detail: "Slack and email", status: "progress" },
+  { title: "Operations dashboard", detail: "Roles and audit log", status: "planned" },
+];
 
-  return (
-    <section
-      ref={sectionRef}
-      className="relative min-h-[90vh] flex flex-col items-center justify-center pt-20 pb-20 overflow-hidden bg-[#0a0d14]"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-    >
-      {/* Mouse-follow glow */}
-      <div
-        className="absolute pointer-events-none z-[1] transition-opacity duration-500"
-        style={{
-          opacity: isHovered ? 1 : 0,
-          left: mousePos.x - 200,
-          top: mousePos.y - 200,
-          width: 400,
-          height: 400,
-          background: "radial-gradient(circle, rgba(96,165,250,0.08) 0%, transparent 70%)",
-          borderRadius: "50%",
-          filter: "blur(20px)",
-          transition: "left 0.15s ease-out, top 0.15s ease-out, opacity 0.5s",
-        }}
-      />
-
-      {/* Background Video Layer */}
-      <div className="absolute inset-0 z-0">
-        <video
-          ref={videoRef}
-          autoPlay
-          muted
-          loop
-          playsInline
-          poster="./assets/hero_bg_poster.jpg"
-          className="w-full h-full object-cover opacity-60"
-        >
-          <source src="./assets/hero_bg_video.mp4" type="video/mp4" />
-          <source src="./assets/hero_bg_video.webm" type="video/webm" />
-        </video>
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0a0d14] via-transparent to-[#0a0d14]"></div>
-        <div className="absolute inset-0 bg-[#0a0d14]/40"></div>
-      </div>
-
-      {/* Main Container */}
-      <div className="z-10 container max-w-[1260px] mx-auto px-6 flex flex-col items-center">
-
-        {/* Hero Logo */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-16 mt-0 md:mt-[-5vh] flex justify-center w-full"
-        >
-          <img src="./assets/critico.svg" alt="Critico" className="w-[180px] h-[40px] brightness-125 mx-auto" />
-        </motion.div>
-
-        {/* Pre-title — DecryptedText: scrambled chars resolve left-to-right on view */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.4, duration: 1 }}
-          className="flex items-center w-full max-w-[800px] mb-12"
-        >
-          <div className="flex-1 h-[1px] bg-[#1c1f26] shadow-[0_1.5px_0_#000]"></div>
-          <span className="px-6 font-mono text-[10px] md:text-[11px] tracking-[0.3em] uppercase whitespace-nowrap">
-            <DecryptedText
-              text="Bespoke Engineering for High-Growth Teams"
-              animateOn="view"
-              sequential={true}
-              revealDirection="start"
-              speed={30}
-              className="text-[#858b94]"
-              encryptedClassName="text-[#60a5fa]/50"
-              parentClassName=""
-            />
-          </span>
-          <div className="flex-1 h-[1px] bg-[#1c1f26] shadow-[0_1.5px_0_#000]"></div>
-        </motion.div>
-
-        {/* Title — static lines with RotatingText for the key noun phrase */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6, duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-          className="text-[42px] md:text-[62px] font-medium leading-[1.2] text-center max-w-[900px] mb-8 tracking-[-0.02em] text-white"
-        >
-          <h1>
-            {/* One readable sentence for search engines and screen readers;
-                the animated version below is presentational only. */}
-            <span className="sr-only">
-              Build the Custom Software, AI Systems and Automation Tools That Scale Your Business
-            </span>
-            <span aria-hidden="true" className="flex flex-col items-center gap-1">
-            <span>Build the</span>
-            {/* Rotating phrase — overflow-hidden clips the spring enter/exit animation */}
-            <span className="overflow-hidden flex items-center justify-center h-[1.25em]">
-              <RotatingText
-                texts={["Custom Software", "AI Systems", "Automation Tools", "Bespoke Platform"]}
-                mainClassName="inline-flex items-center justify-center"
-                elementLevelClassName="bg-gradient-to-r from-[#60a5fa] to-[#a855f7] bg-clip-text text-transparent"
-                rotationInterval={2800}
-                staggerDuration={0.03}
-                staggerFrom="center"
-                transition={{ type: "spring", damping: 28, stiffness: 260 }}
-                splitBy="characters"
-              />
-            </span>
-            <span>That Scales Your Business</span>
-            </span>
-          </h1>
-        </motion.div>
-
-        {/* Description — BlurText: word-by-word blur-in on enter viewport */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.8, duration: 0.5 }}
-          className="mb-14 flex justify-center"
-        >
-          <BlurText
-            text="Stop settling for off-the-shelf tools. We build high-performance software and intelligent systems tailored precisely to your unique workflows."
-            animateBy="words"
-            delay={60}
-            stepDuration={0.3}
-            direction="bottom"
-            className="text-[#858b94] text-lg md:text-xl text-center max-w-[620px] leading-[1.4] justify-center"
-          />
-        </motion.div>
-
-        {/* CTA Buttons */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1, duration: 1 }}
-          className="flex flex-col sm:flex-row items-center gap-6 mb-10"
-        >
-          <motion.a
-            href="#ready-to-start"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="group p-[2px] rounded-[10px] bg-gradient-to-r from-[#60a5fa] via-[#a855f7] to-[#ec4899] relative overflow-hidden"
-          >
-            <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out rounded-[10px]" />
-            <div className="bg-[#0a0d14] rounded-[8px] px-8 py-4 flex items-center gap-3 relative z-10">
-              <div className="p-1 rounded-sm bg-white/10 group-hover:bg-white text-white group-hover:text-black transition-colors duration-200">
-                <ArrowUpRight size={14} />
-              </div>
-              <span className="font-mono text-[13px] font-bold tracking-widest text-white uppercase">Start a Project</span>
-            </div>
-          </motion.a>
-        </motion.div>
-
-        {/* Subtext */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.2, duration: 1 }}
-          className="font-mono text-[9px] text-[#858b94] uppercase tracking-widest opacity-60"
-        >
-          From initial concept to full-scale deployment.
-        </motion.div>
-      </div>
-
-      {/* Scroll indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 2, duration: 1 }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2"
-      >
-        <motion.div
-          animate={{ y: [0, 6, 0] }}
-          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-        >
-          <ChevronDown size={16} className="text-[#858b94] opacity-40" />
-        </motion.div>
-      </motion.div>
-    </section>
-  );
+const statusStyle: Record<Status, { label: string; className: string }> = {
+  shipped: { label: "Shipped", className: "bg-positive-soft text-positive" },
+  review: { label: "In review", className: "bg-accent-soft text-accent" },
+  progress: { label: "In progress", className: "bg-caution-soft text-caution" },
+  planned: { label: "Planned", className: "bg-raised text-ink-3" },
 };
+
+/** The hero's product view: a sprint review, the thing clients see every two weeks. */
+const SprintReview = () => (
+  <div className="rounded-2xl border border-line bg-surface shadow-float" aria-label="Example sprint review">
+    {/* Window bar */}
+    <div className="flex items-center justify-between border-b border-line px-5 py-3">
+      <div className="flex items-center gap-2">
+        <span className="h-2.5 w-2.5 rounded-full bg-line-strong" />
+        <span className="h-2.5 w-2.5 rounded-full bg-line-strong" />
+        <span className="h-2.5 w-2.5 rounded-full bg-line-strong" />
+      </div>
+      <span className="font-mono text-xs text-ink-3">sprint-review.md</span>
+      <span className="w-[42px]" aria-hidden="true" />
+    </div>
+
+    <div className="flex flex-col gap-6 p-6">
+      <div className="flex items-start justify-between gap-4">
+        <div className="flex flex-col gap-1">
+          <p className="font-mono text-xs text-ink-3">Inventory sync platform</p>
+          <p className="text-lg font-medium text-ink">Sprint 4 review</p>
+        </div>
+        <p className="tabular pt-0.5 font-mono text-xs text-ink-3">Week 8 of 12</p>
+      </div>
+
+      {/* Progress: 4 of 6 sprints */}
+      <div className="flex flex-col gap-2">
+        <div className="grid grid-cols-6 gap-1" aria-hidden="true">
+          {Array.from({ length: 6 }, (_, i) => (
+            <span key={i} className={`h-1.5 rounded-full ${i < 4 ? "bg-accent" : "bg-raised"}`} />
+          ))}
+        </div>
+        <p className="tabular text-xs text-ink-3">4 of 6 sprints complete</p>
+      </div>
+
+      <ul className="flex flex-col divide-y divide-line rounded-xl border border-line">
+        {sprintItems.map((item) => (
+          <li key={item.title} className="flex items-center justify-between gap-4 px-4 py-3">
+            <div className="flex min-w-0 items-center gap-3">
+              <span
+                className={`flex h-5 w-5 flex-none items-center justify-center rounded-full border ${
+                  item.status === "shipped" ? "border-positive bg-positive text-white" : "border-line-strong"
+                }`}
+                aria-hidden="true"
+              >
+                {item.status === "shipped" && <Check size={12} strokeWidth={2.5} />}
+              </span>
+              <div className="min-w-0">
+                <p className="truncate text-sm text-ink">{item.title}</p>
+                <p className="truncate text-xs text-ink-3">{item.detail}</p>
+              </div>
+            </div>
+            <span className={`flex-none rounded-md px-2 py-1 text-xs font-medium ${statusStyle[item.status].className}`}>
+              {statusStyle[item.status].label}
+            </span>
+          </li>
+        ))}
+      </ul>
+
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4 text-xs text-ink-3">
+        <span className="flex items-center gap-2 font-mono">
+          <GitBranch size={14} strokeWidth={1.5} />
+          main · 38 commits this sprint
+        </span>
+        <span className="flex items-center gap-2">
+          <Lock size={14} strokeWidth={1.5} />
+          Repository owned by you
+        </span>
+      </div>
+    </div>
+  </div>
+);
+
+export const Hero = () => (
+  <section className="overflow-hidden border-b border-line">
+    <Container className="grid grid-cols-1 items-center gap-12 py-16 md:py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,500px)] lg:gap-16">
+      <div className="flex animate-enter flex-col gap-6">
+        <SectionLabel index="00">Bespoke engineering for high-growth teams</SectionLabel>
+        <h1 className="text-[40px] font-medium leading-[1.05] tracking-[-0.03em] text-ink md:text-[56px]">
+          Custom software and AI systems, built around how you work
+        </h1>
+        <p className="max-w-[34rem] text-lg leading-[1.6] text-ink-2">
+          We design and build web apps, AI agents and automation tailored to your workflows, from first prototype to
+          production. You own all of the code.
+        </p>
+        <div className="flex flex-wrap items-center gap-3 pt-2">
+          <Button href="#ready-to-start" arrow>
+            Start a project
+          </Button>
+          <Button href="#case" variant="secondary">
+            See our work
+          </Button>
+        </div>
+      </div>
+
+      <div className="animate-enter [animation-delay:80ms]">
+        <SprintReview />
+      </div>
+    </Container>
+  </section>
+);

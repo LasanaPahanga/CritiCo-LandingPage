@@ -1,10 +1,21 @@
-import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "preact/hooks";
-import { ArrowUpRight, CheckCircle } from "lucide-react";
-import DecryptedText from "./reactbits/DecryptedText";
-import ShinyText from "./reactbits/ShinyText";
+import { CheckCircle2, Clock, Mail, Phone } from "lucide-react";
+import { CONTACT } from "../content";
+import { Container, SectionLabel } from "./ui";
 
 type FormState = "idle" | "loading" | "success" | "error";
+
+const inputClass =
+  "w-full rounded-lg border border-line-strong bg-surface px-4 text-[15px] text-ink placeholder:text-ink-3 transition-colors duration-150 ease-out hover:border-ink-3 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/15 disabled:opacity-60";
+
+const Field = ({ label, id, children }: { label: string; id: string; children: preact.ComponentChildren }) => (
+  <div className="flex flex-col gap-2">
+    <label htmlFor={id} className="text-sm font-medium text-ink">
+      {label}
+    </label>
+    {children}
+  </div>
+);
 
 export const CTAReady = () => {
   const [name, setName] = useState("");
@@ -17,15 +28,13 @@ export const CTAReady = () => {
     e.preventDefault();
     setState("loading");
     setErrorMsg("");
-
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, email, message }),
       });
-      const data = await res.json() as { success?: boolean; error?: string };
-
+      const data = (await res.json()) as { success?: boolean; error?: string };
       if (!res.ok || !data.success) {
         setErrorMsg(data.error ?? "Something went wrong. Please try again.");
         setState("error");
@@ -38,155 +47,115 @@ export const CTAReady = () => {
     }
   };
 
+  const loading = state === "loading";
+
   return (
-    <section id="ready-to-start" className="split-cta-section relative flex flex-col items-center justify-center py-[10rem] overflow-hidden bg-[#0a0d14]">
+    <section id="ready-to-start" className="border-t border-line bg-surface py-24 md:py-32">
+      <Container className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
+        <div className="flex flex-col gap-8">
+          <div className="flex flex-col gap-4">
+            <SectionLabel index="07">Contact</SectionLabel>
+            <h2 className="text-[32px] font-medium leading-[1.15] tracking-[-0.02em] text-ink md:text-[40px]">
+              Ready to start your next project?
+            </h2>
+            <p className="text-[17px] leading-7 text-ink-2">
+              Tell us what you're building. We reply within one business day, with no jargon and no pressure.
+            </p>
+          </div>
+          <ul className="flex flex-col gap-3 text-[15px] text-ink-2">
+            <li className="flex items-center gap-3">
+              <Mail size={18} strokeWidth={1.5} className="text-ink-3" aria-hidden="true" />
+              <a href={`mailto:${CONTACT.email}`} className="hover:text-ink">
+                {CONTACT.email}
+              </a>
+            </li>
+            <li className="flex items-center gap-3">
+              <Phone size={18} strokeWidth={1.5} className="text-ink-3" aria-hidden="true" />
+              <a href={CONTACT.phoneHref} className="tabular hover:text-ink">
+                {CONTACT.phone}
+              </a>
+            </li>
+            <li className="flex items-center gap-3">
+              <Clock size={18} strokeWidth={1.5} className="text-ink-3" aria-hidden="true" />A 20 to 30 minute call follows
+            </li>
+          </ul>
+        </div>
 
-      {/* Background Layer */}
-      <div className="split-bg absolute inset-0 z-0">
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="history-bg-video split-bg w-full h-full object-cover opacity-50 grayscale"
-          poster="./assets/hero_bg_poster.jpg"
-        >
-          <source src="./assets/hero_bg_video.mp4" type="video/mp4" />
-        </video>
-        <div className="history-overlay-top absolute inset-x-0 top-0 h-[400px] bg-gradient-to-b from-[#0a0d14] to-transparent pointer-events-none z-[1]"></div>
-        <div
-          className="history-overlay split-overlay absolute inset-0 z-[2] pointer-events-none"
-          style={{ backgroundImage: 'radial-gradient(circle farthest-side at 50% 50%, #0a0d14 52%, transparent 100%)' }}
-        ></div>
-      </div>
-
-      {/* Content */}
-      <div className="split-cta-content relative z-10 w-full max-w-[620px] px-6">
-        <AnimatePresence mode="wait">
+        <div className="rounded-2xl border border-line bg-paper p-6 md:p-8">
           {state === "success" ? (
-            <motion.div
-              key="success"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="flex flex-col items-center gap-6 text-center"
-            >
-              <div className="w-16 h-16 rounded-full bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center">
-                <CheckCircle size={28} className="text-emerald-400" />
-              </div>
-              <h2 className="text-4xl md:text-5xl font-medium leading-[1.2]">
-                <ShinyText text="Message received." speed={3} color="#edf0f5" shineColor="#60a5fa" className="text-4xl md:text-5xl font-medium" />
-              </h2>
-              <p className="text-[#858b94] text-lg leading-[1.4]">
-                We'll be back in touch within 1 business day. Check your inbox for a confirmation.
+            <div className="flex animate-fade flex-col items-start gap-4 py-8" role="status">
+              <CheckCircle2 size={28} strokeWidth={1.5} className="text-positive" aria-hidden="true" />
+              <h3 className="text-2xl font-medium text-ink">Message received</h3>
+              <p className="text-[15px] leading-7 text-ink-2">
+                We'll get back to you within one business day. Check your inbox for a confirmation.
               </p>
-            </motion.div>
+            </div>
           ) : (
-            <motion.div
-              key="form"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className="flex flex-col items-center gap-8"
-            >
-              {/* Heading */}
-              <motion.div
-                className="flex flex-col gap-3 items-center text-center"
-                initial={{ opacity: 0, y: 28 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <h2 className="text-4xl md:text-5xl font-medium leading-[1.2] max-w-[420px] text-white text-center">
-                  <DecryptedText
-                    text="Ready to Start Your Next Big Project?"
-                    animateOn="view"
-                    sequential={true}
-                    revealDirection="start"
-                    speed={22}
-                    className="text-white"
-                    encryptedClassName="text-[#60a5fa]/60"
-                    parentClassName="justify-center flex-wrap"
-                  />
-                </h2>
-                <p className="text-[#858b94] text-[1.125rem] leading-[1.3] max-w-[500px]">
-                  Tell us what you're building. We'll reply within 1 business day — no jargon, no pressure.
-                </p>
-              </motion.div>
-
-              {/* Contact Form */}
-              <motion.form
-                onSubmit={handleSubmit}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-                className="w-full flex flex-col gap-3"
-              >
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <Field label="Name" id="contact-name">
                   <input
+                    id="contact-name"
                     type="text"
+                    autoComplete="name"
                     value={name}
                     onInput={(e) => setName((e.target as HTMLInputElement).value)}
                     required
-                    disabled={state === "loading"}
-                    placeholder="Your name"
-                    className="w-full bg-[#0a0d14]/80 border border-white/10 rounded-xl py-3.5 px-5 text-sm text-white placeholder:text-[#858b94]/60 focus:outline-none focus:border-white/20 transition-colors backdrop-blur-sm disabled:opacity-60"
+                    disabled={loading}
+                    className={`${inputClass} h-11`}
                   />
+                </Field>
+                <Field label="Email" id="contact-email">
                   <input
+                    id="contact-email"
                     type="email"
+                    autoComplete="email"
                     value={email}
                     onInput={(e) => setEmail((e.target as HTMLInputElement).value)}
                     required
-                    disabled={state === "loading"}
-                    placeholder="Email address"
-                    className="w-full bg-[#0a0d14]/80 border border-white/10 rounded-xl py-3.5 px-5 text-sm text-white placeholder:text-[#858b94]/60 focus:outline-none focus:border-white/20 transition-colors backdrop-blur-sm disabled:opacity-60"
+                    disabled={loading}
+                    className={`${inputClass} h-11`}
                   />
-                </div>
+                </Field>
+              </div>
+              <Field label="About your project" id="contact-message">
                 <textarea
+                  id="contact-message"
                   value={message}
                   onInput={(e) => setMessage((e.target as HTMLTextAreaElement).value)}
                   required
-                  rows={4}
-                  disabled={state === "loading"}
-                  placeholder="Tell us about your project — what are you building and what's the challenge?"
-                  className="w-full bg-[#0a0d14]/80 border border-white/10 rounded-xl py-3.5 px-5 text-sm text-white placeholder:text-[#858b94]/60 focus:outline-none focus:border-white/20 transition-colors resize-none backdrop-blur-sm disabled:opacity-60"
+                  rows={5}
+                  disabled={loading}
+                  placeholder="What are you building, and what's the challenge?"
+                  className={`${inputClass} resize-none py-3 leading-6`}
                 />
+              </Field>
 
-                {state === "error" && (
-                  <p className="text-[12px] text-red-400/80 pl-1">{errorMsg}</p>
-                )}
-
-                <motion.button
-                  type="submit"
-                  disabled={state === "loading"}
-                  whileHover={{ scale: state === "loading" ? 1 : 1.02 }}
-                  whileTap={{ scale: state === "loading" ? 1 : 0.98 }}
-                  className="group relative p-[2px] rounded-[10px] overflow-hidden disabled:opacity-70 disabled:cursor-not-allowed"
-                  style={{ backgroundImage: 'linear-gradient(90deg, #60a5fa, #a855f7 50%, #ec4899)' }}
-                >
-                  <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out rounded-[10px]" />
-                  <div className="button-primary-inner bg-[#0a0d14] rounded-[8px] py-[0.875rem] px-[1.5rem] flex items-center justify-center gap-3 transition-colors group-hover:bg-[#111] relative z-10">
-                    {state === "loading" ? (
-                      <>
-                        <div className="w-4 h-4 border-2 border-white/20 border-t-white/80 rounded-full animate-spin" />
-                        <span className="font-mono text-sm font-medium uppercase tracking-tight text-white">Sending...</span>
-                      </>
-                    ) : (
-                      <>
-                        <ArrowUpRight size={16} className="text-white opacity-80" />
-                        <span className="font-mono text-sm font-medium uppercase tracking-tight text-white">Send Message</span>
-                      </>
-                    )}
-                  </div>
-                </motion.button>
-
-                <p className="font-mono text-[9px] text-[#858b94] uppercase tracking-widest opacity-60 text-center">
-                  20–30 min call to follow. No pressure.
+              {state === "error" && (
+                <p className="text-sm text-negative" role="alert">
+                  {errorMsg}
                 </p>
-              </motion.form>
-            </motion.div>
+              )}
+
+              <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-accent px-6 text-[15px] font-medium text-white transition-[background-color,transform] duration-150 ease-out hover:bg-accent-hover active:scale-[0.98] disabled:opacity-70"
+                >
+                  {loading ? "Sending…" : "Send message"}
+                </button>
+                <p className="text-xs text-ink-3">
+                  See our{" "}
+                  <a href="/privacy-policy" className="underline underline-offset-2 hover:text-ink">
+                    privacy policy
+                  </a>
+                </p>
+              </div>
+            </form>
           )}
-        </AnimatePresence>
-      </div>
+        </div>
+      </Container>
     </section>
   );
 };
