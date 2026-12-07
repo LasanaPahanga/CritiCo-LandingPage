@@ -1,53 +1,16 @@
 import {
   Workflow, Bot, Check, ScanSearch, Compass, Milestone, Rocket, Loader2, Combine, CalendarClock, GitBranch,
 } from "lucide-react";
-import { useEffect, useRef, useState } from "preact/hooks";
-import { motion } from "framer-motion";
-import Spotlight from "./reactbits/Spotlight";
-import ShinyText from "./reactbits/ShinyText";
-import { IconTile, PrimaryLink, ToolIcon, useInView, usePrefersReducedMotion, useStepLoop } from "./ui";
-
-const SPOT = "rgba(42,143,212,0.07)";
-
-const Counter = ({ target }: { target: number }) => {
-  const [count, setCount] = useState(target);
-  const ref = useRef<HTMLSpanElement>(null);
-  const hasRun = useRef(false);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    setCount(0);
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !hasRun.current) {
-          hasRun.current = true;
-          let startTime: number | null = null;
-          const duration = 1600;
-          const step = (timestamp: number) => {
-            if (!startTime) startTime = timestamp;
-            const progress = Math.min((timestamp - startTime) / duration, 1);
-            const eased = 1 - Math.pow(1 - progress, 3);
-            setCount(Math.round(eased * target));
-            if (progress < 1) window.requestAnimationFrame(step);
-          };
-          window.requestAnimationFrame(step);
-        }
-      },
-      { threshold: 0.5 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, [target]);
-
-  return <span ref={ref}>{count}</span>;
-};
+import type { ComponentChildren } from "preact";
+import { useEffect, useState } from "preact/hooks";
+import { IconTile, PrimaryLink, SectionLabel, ToolIcon, useInView, usePrefersReducedMotion, useStepLoop } from "./ui";
 
 const Point = ({ children }: { children: string }) => (
   <div className="flex items-center gap-3">
     <span className="w-[18px] h-[18px] rounded-full bg-accent-soft text-accent flex items-center justify-center flex-none">
       <Check size={11} strokeWidth={3} />
     </span>
-    <div className="font-mono text-[11px] text-muted uppercase tracking-wider">{children}</div>
+    <div className="text-[14px] text-ink-2">{children}</div>
   </div>
 );
 
@@ -61,20 +24,10 @@ const OUTPUTS = [
   { icon: "gmail", tool: "Gmail", label: "Follow-up email", y: 240 },
 ];
 
-const Pulse = ({ d, run, delay = 0, duration = 0.55 }: { d: string; run: number; delay?: number; duration?: number }) => (
-  <motion.path
-    key={run}
-    d={d}
-    pathLength={1}
-    stroke="url(#pa-pulse)"
-    strokeWidth="3"
-    strokeLinecap="round"
-    fill="none"
-    strokeDasharray="0.3 1"
-    initial={{ strokeDashoffset: 0.3, opacity: 0 }}
-    animate={{ strokeDashoffset: -1, opacity: [0, 1, 1, 0] }}
-    transition={{ duration, delay, ease: "easeInOut" }}
-  />
+// One pulse along a line. A new key restarts the CSS animation each loop.
+const Pulse = ({ d, delay = 0 }: { d: string; delay?: number }) => (
+  <path d={d} pathLength={1} stroke="#1f6cc2" strokeWidth="3" strokeLinecap="round" fill="none"
+        className="path-pulse" style={{ animationDelay: `${delay}s` }} />
 );
 
 const ProcessAutomationVisual = () => {
@@ -90,16 +43,10 @@ const ProcessAutomationVisual = () => {
   return (
     <div ref={ref} className="well relative w-full max-w-[560px] mx-auto aspect-[400/288]" aria-hidden="true">
       <svg className="absolute inset-0 w-full h-full" viewBox="0 0 400 288" fill="none">
-        <defs>
-          <linearGradient id="pa-pulse" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stopColor="#2a8fd4" stopOpacity="0" />
-            <stop offset="1" stopColor="#1f6cc2" />
-          </linearGradient>
-        </defs>
         <path d={inD} stroke="#d3dbe7" strokeWidth="1.5" strokeDasharray="3 4" />
         {OUTPUTS.map((o) => <path key={o.y} d={outD(o.y)} stroke="#d3dbe7" strokeWidth="1.5" strokeDasharray="3 4" />)}
-        {step === 1 && <Pulse d={inD} run={run} />}
-        {step === 3 && OUTPUTS.map((o, i) => <Pulse key={o.y} d={outD(o.y)} run={run * 10 + i} delay={i * 0.06} />)}
+        {step === 1 && <Pulse key={`in${run}`} d={inD} />}
+        {step === 3 && OUTPUTS.map((o, i) => <Pulse key={`o${run}-${i}`} d={outD(o.y)} delay={i * 0.06} />)}
       </svg>
 
       {/* Trigger */}
@@ -116,7 +63,7 @@ const ProcessAutomationVisual = () => {
           <IconTile accent size={56} className="rounded-2xl">
             <Workflow size={24} strokeWidth={1.75} />
           </IconTile>
-          <span className={`absolute -inset-1.5 rounded-[20px] border-2 border-accent/40 transition-opacity duration-300 ${step === 2 ? "opacity-100 animate-pulse" : "opacity-0"}`} />
+          <span className={`absolute -inset-1.5 rounded-[20px] border-2 border-accent/40 transition-opacity duration-300 ${step === 2 ? "opacity-100" : "opacity-0"}`} />
         </div>
         <span className="font-mono text-[9px] sm:text-[10px] text-ink-2 whitespace-nowrap">{step === 2 ? "Running…" : "Workflow"}</span>
       </div>
@@ -126,11 +73,11 @@ const ProcessAutomationVisual = () => {
         const done = step >= 4;
         return (
           <div key={o.y} className="absolute -translate-y-1/2" style={{ left: "67.5%", top: `${(o.y / 288) * 100}%` }}>
-            <div className={`flex items-center gap-2 rounded-xl bg-white border pl-1 pr-2 py-1 transition-all duration-300 ${done ? "border-[#bfe3cd] shadow-[0_4px_12px_-6px_rgba(18,161,80,0.35)]" : "border-line"}`}
+            <div className={`flex items-center gap-2 rounded-xl bg-white border pl-1 pr-2 py-1 transition-colors duration-300 ${done ? "border-[#bfe3cd]" : "border-line"}`}
                  style={{ transitionDelay: done ? `${i * 70}ms` : "0ms" }}>
               <ToolIcon name={o.icon} label={o.tool} size={26} className="rounded-lg !shadow-none" />
               <span className="hidden sm:inline text-[10.5px] font-medium text-ink-2 whitespace-nowrap">{o.label}</span>
-              <span className={`w-3.5 h-3.5 rounded-full flex items-center justify-center transition-all duration-300 ${done ? "bg-ok text-white scale-100" : "bg-[#e9edf2] text-transparent scale-90"}`}
+              <span className={`w-3.5 h-3.5 rounded-full flex items-center justify-center transition-[background-color,color,transform] duration-300 ${done ? "bg-ok text-white scale-100" : "bg-[#e9edf2] text-transparent scale-90"}`}
                     style={{ transitionDelay: done ? `${i * 70}ms` : "0ms" }}>
                 <Check size={9} strokeWidth={3.5} />
               </span>
@@ -143,7 +90,7 @@ const ProcessAutomationVisual = () => {
 };
 
 /* ------------------------------------------------------------------ */
-/* 2. Bespoke Software: the code writes itself, then ships               */
+/* 2. Custom software: the code writes itself, then ships               */
 /* ------------------------------------------------------------------ */
 type Tok = [string, string];
 const CODE: Tok[][] = [
@@ -225,7 +172,7 @@ const CodeVisual = () => {
           ["Tests passed", phase !== "typing"],
           ["Build and release", phase === "live"],
         ].map(([label, done], i) => (
-          <div key={label as string} className={`flex items-center gap-2 transition-all duration-300 ${phase === "typing" ? "opacity-0" : "opacity-100"}`} style={{ transitionDelay: `${i * 180}ms` }}>
+          <div key={label as string} className={`flex items-center gap-2 transition-opacity duration-300 ${phase === "typing" ? "opacity-0" : "opacity-100"}`} style={{ transitionDelay: `${i * 180}ms` }}>
             <span className="text-[#b6bfcc]">$</span>
             {done ? <Check size={11} strokeWidth={3} className="text-ok" /> : <Loader2 size={11} className="text-accent animate-spin" />}
             <span className={done ? "text-ink-2" : ""}>{label as string}</span>
@@ -246,7 +193,7 @@ const CodeVisual = () => {
 };
 
 /* ------------------------------------------------------------------ */
-/* 3. Autonomous Support Agent: the conversation plays out               */
+/* 3. AI chatbot: the assistant drafts replies, a person checks them     */
 /* ------------------------------------------------------------------ */
 const ChatVisual = () => {
   const [ref, inView] = useInView<HTMLDivElement>();
@@ -265,21 +212,21 @@ const ChatVisual = () => {
   const shown = (i: number) => (step >= i ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2");
   const BotAvatar = () => <IconTile size={28} className="rounded-lg"><Bot size={14} strokeWidth={1.75} /></IconTile>;
   const UserAvatar = () => (
-    <span className="w-7 h-7 rounded-lg bg-gradient-to-br from-[#e7eef8] to-[#d5e2f3] border border-[#cddaea] text-[9px] font-semibold text-accent-deep flex items-center justify-center flex-none">You</span>
+    <span className="w-7 h-7 rounded-lg bg-accent-soft border border-[#cddaea] text-[9px] font-medium text-accent-deep flex items-center justify-center flex-none">You</span>
   );
 
   return (
     <div ref={ref} className="space-y-3" aria-hidden="true">
-      <div className={`flex items-start gap-2 transition-all duration-500 ${shown(0)}`}>
+      <div className={`flex items-start gap-2 transition-[opacity,transform] duration-500 ${shown(0)}`}>
         <BotAvatar />
         <div className="bg-[#f3f6fa] p-3 rounded-2xl rounded-tl-sm text-[11px] text-ink-2 border border-line">
-          Welcome back. Should I begin triaging the pending support tickets?
+          14 new customer questions since 9:00. Start with the billing ones?
         </div>
       </div>
-      <div className={`flex items-start gap-2 flex-row-reverse transition-all duration-500 ${shown(1)}`}>
+      <div className={`flex items-start gap-2 flex-row-reverse transition-[opacity,transform] duration-500 ${shown(1)}`}>
         <UserAvatar />
         <div className="bg-accent p-3 rounded-2xl rounded-tr-sm text-[11px] text-white">
-          Yes, prioritize high-revenue accounts first.
+          Yes, billing first please.
         </div>
       </div>
       <div className="relative">
@@ -289,20 +236,20 @@ const ChatVisual = () => {
             <span className="typing-dot" /><span className="typing-dot" /><span className="typing-dot" />
           </div>
         </div>
-        <div className={`flex items-start gap-2 transition-all duration-500 ${shown(3)}`}>
+        <div className={`flex items-start gap-2 transition-[opacity,transform] duration-500 ${shown(3)}`}>
           <BotAvatar />
           <div className="bg-[#f3f6fa] p-3 rounded-2xl rounded-tl-sm text-[11px] text-ink-2 border border-line">
-            Processing. {drafts} responses drafted based on v2 docs. Ready for review.
+            {drafts} replies drafted from your help docs. Ready for you to check.
             <div className="mt-2 h-1 rounded-full bg-[#e2e8f0] overflow-hidden">
               <div className="h-full bg-ok transition-[width] duration-100" style={{ width: `${(drafts / 12) * 100}%` }} />
             </div>
           </div>
         </div>
       </div>
-      <div className={`flex items-start gap-2 flex-row-reverse transition-all duration-500 ${shown(4)}`}>
+      <div className={`flex items-start gap-2 flex-row-reverse transition-[opacity,transform] duration-500 ${shown(4)}`}>
         <UserAvatar />
         <div className="bg-accent p-3 rounded-2xl rounded-tr-sm text-[11px] text-white">
-          Excellent. Send them over for a final check.
+          Thanks. I'll check them and send.
         </div>
       </div>
     </div>
@@ -313,9 +260,9 @@ const ChatVisual = () => {
 /* 4. Technical Strategy: audit, then strategy, then a roadmap           */
 /* ------------------------------------------------------------------ */
 const STAGES = [
-  { Icon: ScanSearch, label: "Audit", status: "Reviewing your architecture" },
-  { Icon: Compass, label: "Strategy", status: "Choosing the right approach" },
-  { Icon: Milestone, label: "Roadmap", status: "Roadmap ready to build" },
+  { Icon: ScanSearch, label: "Review", status: "Reviewing what you have today" },
+  { Icon: Compass, label: "Scope", status: "Writing the scope and price" },
+  { Icon: Milestone, label: "Plan", status: "Plan ready to build" },
 ];
 
 const StrategyVisual = () => {
@@ -326,23 +273,23 @@ const StrategyVisual = () => {
     <div ref={ref} className="well relative flex-1 mt-4 p-5 flex flex-col justify-center gap-6 min-h-[170px]" aria-hidden="true">
       <div className="relative flex items-start justify-between px-2">
         <div className="absolute top-5 left-8 right-8 h-[2px] bg-[#dfe5ee] rounded-full overflow-hidden">
-          <div className="h-full bg-gradient-to-r from-accent-bright to-accent transition-[width] duration-700 ease-out" style={{ width: `${(at / 2) * 100}%` }} />
+          <div className="h-full w-full bg-accent origin-left transition-transform duration-700 ease-out" style={{ transform: `scaleX(${at / 2})` }} />
         </div>
         {STAGES.map(({ Icon, label }, i) => {
           const done = i < at;
           const active = i === at;
           return (
             <div key={label} className="relative z-10 flex flex-col items-center gap-2 w-16">
-              <IconTile size={40} accent={active} className={`transition-all duration-500 ${active ? "scale-110" : ""}`}>
+              <IconTile size={40} accent={active} className={`transition-transform duration-500 ${active ? "scale-110" : ""}`}>
                 {done ? <Check size={16} strokeWidth={2.5} className="text-ok" /> : <Icon size={17} strokeWidth={1.75} className={active ? "" : "text-muted"} />}
               </IconTile>
-              <span className={`text-[10px] font-mono uppercase tracking-wider transition-colors ${active ? "text-accent font-semibold" : "text-muted"}`}>{label}</span>
+              <span className={`text-[12px] transition-colors ${active ? "text-accent font-medium" : "text-muted"}`}>{label}</span>
             </div>
           );
         })}
       </div>
       <div className="mx-auto flex items-center gap-2 rounded-full bg-white border border-line px-3 py-1.5 text-[10.5px] text-ink-2 shadow-sm">
-        <span className={`w-1.5 h-1.5 rounded-full ${at === 2 ? "bg-ok" : "bg-accent animate-pulse"}`} />
+        <span className={`w-1.5 h-1.5 rounded-full ${at === 2 ? "bg-ok" : "bg-accent"}`} />
         <span key={at}>{STAGES[at].status}</span>
       </div>
     </div>
@@ -369,20 +316,14 @@ const DataPipelineVisual = () => {
   return (
     <div className="well relative w-full max-w-[460px] mx-auto aspect-[400/300]" aria-hidden="true">
       <svg className="absolute inset-0 w-full h-full" viewBox="0 0 400 300" fill="none">
-        <defs>
-          <linearGradient id="dp-flow" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stopColor="#2a8fd4" stopOpacity="0" />
-            <stop offset="1" stopColor="#1f6cc2" />
-          </linearGradient>
-        </defs>
         {SOURCES.map((s) => <path key={s.y} d={inD(s.y)} stroke="#d3dbe7" strokeWidth="1.5" />)}
         {DESTS.map((s) => <path key={s.y} d={outD(s.y)} stroke="#d3dbe7" strokeWidth="1.5" />)}
         {!reduced && SOURCES.map((s, i) => (
-          <path key={`f${s.y}`} d={inD(s.y)} pathLength={1} stroke="url(#dp-flow)" strokeWidth="2.5" strokeLinecap="round"
+          <path key={`f${s.y}`} d={inD(s.y)} pathLength={1} stroke="#1f6cc2" strokeWidth="2.5" strokeLinecap="round"
                 strokeDasharray="0.25 1" className="dp-flow" style={{ animationDelay: `${i * 0.35}s` }} />
         ))}
         {!reduced && DESTS.map((s, i) => (
-          <path key={`o${s.y}`} d={outD(s.y)} pathLength={1} stroke="url(#dp-flow)" strokeWidth="2.5" strokeLinecap="round"
+          <path key={`o${s.y}`} d={outD(s.y)} pathLength={1} stroke="#1f6cc2" strokeWidth="2.5" strokeLinecap="round"
                 strokeDasharray="0.25 1" className="dp-flow" style={{ animationDelay: `${1.4 + i * 0.35}s` }} />
         ))}
       </svg>
@@ -399,7 +340,6 @@ const DataPipelineVisual = () => {
 
       <div className="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-1.5" style={{ left: "50%", top: "50%" }}>
         <div className="relative">
-          <span className="absolute -inset-3 rounded-full bg-accent/10 animate-pulse" />
           <IconTile accent size={58} className="relative rounded-2xl"><Combine size={24} strokeWidth={1.75} /></IconTile>
         </div>
       </div>
@@ -428,13 +368,13 @@ const SlotsVisual = () => {
   return (
     <div ref={ref} className="mt-8 w-full max-w-sm" aria-hidden="true">
       <div className="flex items-center justify-center gap-2 mb-3 text-[11px] text-muted font-mono">
-        <CalendarClock size={13} className="text-accent" /> Pick a 20–30 min slot
+        <CalendarClock size={13} className="text-accent" /> Pick a 20 to 30 minute slot
       </div>
       <div className="grid grid-cols-2 gap-2">
         {SLOTS.map((s, i) => (
-          <div key={s} className={`relative rounded-lg border px-3 py-2 text-[12px] font-mono transition-all duration-300 ${i === step ? "border-accent bg-accent-soft text-accent shadow-[0_6px_16px_-10px_rgba(31,108,194,0.7)]" : "border-line bg-white text-ink-2"}`}>
+          <div key={s} className={`relative rounded-lg border px-3 py-2 text-[12px] font-mono transition-colors duration-300 ${i === step ? "border-accent bg-accent-soft text-accent" : "border-line bg-white text-ink-2"}`}>
             {s}
-            <span className={`absolute right-2 top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-accent text-white flex items-center justify-center transition-all duration-300 ${i === step ? "opacity-100 scale-100" : "opacity-0 scale-50"}`}>
+            <span className={`absolute right-2 top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-accent text-white flex items-center justify-center transition-[opacity,transform] duration-300 ${i === step ? "opacity-100 scale-100" : "opacity-0 scale-50"}`}>
               <Check size={10} strokeWidth={3} />
             </span>
           </div>
@@ -446,159 +386,139 @@ const SlotsVisual = () => {
 
 /* ------------------------------------------------------------------ */
 
-export const Expertise = () => {
-  return (
-    <section id="service" className="feature-section py-24 bg-paper">
-      <div className="container max-w-[1260px] mx-auto px-6">
+const Card = ({ className = "", children }: { className?: string; children: ComponentChildren }) => (
+  <div className={`frame ${className}`}><div className="frame-inner">{children}</div></div>
+);
 
-        <motion.div
-          className="flex flex-col items-center mb-20 text-center"
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <div className="flex items-center gap-4 mb-6">
-            <div className="pre-title-line" />
-            <ShinyText text="EXPERTISE & CAPABILITIES" speed={4} color="#4b5565" shineColor="#2a8fd4" className="font-mono text-[11px] tracking-[0.25em] uppercase font-medium" />
-            <div className="pre-title-line" />
-          </div>
-          <h2 className="heading-ink text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight pb-1">
-            Custom Software & AI Engineering
-          </h2>
-        </motion.div>
+const MARKETS = [
+  { code: "lk", name: "Sri Lanka" },
+  { code: "gb", name: "United Kingdom" },
+  { code: "au", name: "Australia" },
+  { code: "us", name: "United States" },
+];
 
-        <div className="flex flex-col gap-8">
+export const Expertise = () => (
+  <section id="service" className="feature-section py-24 bg-paper">
+    <div className="container max-w-[1260px] mx-auto px-6">
 
-          {/* TOP GRID */}
-          <div className="grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-6">
-            <div className="frame">
-              <Spotlight className="frame-inner p-6 sm:p-10 flex flex-col justify-between" spotlightColor={SPOT}>
-                <div className="flex flex-col gap-6 relative z-10">
-                  <div>
-                    <h3 className="text-2xl text-ink font-medium mb-2">Process Automation</h3>
-                    <p className="text-muted max-w-sm">We design intelligent systems that automate complex business processes and ensure smooth, error-free operations.</p>
-                  </div>
-                  <div className="flex flex-col gap-2">
-                    <Point>Workflow mapping</Point>
-                    <Point>Real-time system integration</Point>
-                  </div>
-                </div>
-                <div className="mt-10">
-                  <ProcessAutomationVisual />
-                </div>
-              </Spotlight>
-            </div>
+      <div className="flex flex-col items-center mb-16 text-center gap-6">
+        <SectionLabel>Services</SectionLabel>
+        <h2 className="heading-ink text-4xl md:text-5xl lg:text-[56px] font-medium tracking-tight leading-[1.1] max-w-[900px]">
+          Custom software, AI automation and chatbots
+        </h2>
+        <p className="text-muted text-lg leading-relaxed max-w-[640px]">
+          One team for the software your business runs on: the app, the website, the automation behind it and the assistant that answers your customers.
+        </p>
+      </div>
 
-            <div className="frame">
-              <Spotlight className="frame-inner p-6 sm:p-10 flex flex-col justify-between" spotlightColor={SPOT}>
+      <div className="flex flex-col gap-8">
+
+        {/* Top row */}
+        <div className="grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-6">
+          <Card>
+            <div className="p-6 sm:p-10 flex flex-col justify-between h-full">
+              <div className="flex flex-col gap-6">
                 <div>
-                  <h3 className="text-2xl text-ink font-medium mb-2">Bespoke Software</h3>
-                  <p className="text-muted">We build modern, scalable web and mobile applications tailored to your specific business needs and user requirements.</p>
+                  <h3 className="text-2xl text-ink font-medium mb-2">AI automation services</h3>
+                  <p className="text-muted max-w-md">We map how work moves through your business, then automate the repeat steps: new orders, invoices, CRM updates and follow-up emails.</p>
                 </div>
-                <CodeVisual />
-              </Spotlight>
-            </div>
-          </div>
-
-          {/* MIDDLE GRID */}
-          <div className="grid grid-cols-1 md:grid-cols-[1fr_0.6fr_1fr] gap-6">
-            <div className="frame">
-              <Spotlight className="frame-inner p-6 sm:p-8" spotlightColor={SPOT}>
-                <div className="flex items-center justify-between mb-5">
-                  <h3 className="text-xl text-ink font-medium">Autonomous Support Agent</h3>
-                  <span className="flex items-center gap-1.5 text-[10px] font-mono text-ok-ink"><span className="live-dot" />Online</span>
+                <div className="flex flex-col gap-2">
+                  <Point>Workflow mapping</Point>
+                  <Point>Connected to the tools you already use</Point>
                 </div>
-                <ChatVisual />
-              </Spotlight>
-            </div>
-
-            <div className="flex flex-col gap-6">
-              <div className="frame flex-1">
-                <Spotlight className="frame-inner flex flex-col items-center justify-center text-center p-8" spotlightColor={SPOT}>
-                  <div className="flex -space-x-3 mb-4">
-                    {[
-                      { code: "ae", name: "UAE" },
-                      { code: "gb", name: "UK" },
-                      { code: "lk", name: "Sri Lanka" },
-                      { code: "au", name: "Australia" },
-                    ].map((flag) => (
-                      <img
-                        key={flag.code}
-                        src={`https://flagcdn.com/w80/${flag.code}.png`}
-                        className="w-10 h-10 rounded-full border-2 border-white object-cover shadow-sm"
-                        alt={flag.name}
-                        width="40"
-                        height="40"
-                        loading="lazy"
-                      />
-                    ))}
-                  </div>
-                  <span className="text-3xl font-medium text-ink mb-1">
-                    <Counter target={15} />+
-                  </span>
-                  <span className="text-[10px] font-mono text-muted uppercase tracking-[0.2em]">Countries Reached</span>
-                </Spotlight>
               </div>
-
-              <div className="frame flex-1">
-                <Spotlight className="frame-inner flex flex-col items-center justify-center text-center p-8" spotlightColor={SPOT}>
-                  <span className="text-3xl font-medium text-ink mb-1">
-                    <Counter target={99} />%
-                  </span>
-                  <span className="text-[10px] font-mono text-muted uppercase tracking-[0.2em]">Client Satisfaction Rate</span>
-                </Spotlight>
+              <div className="mt-10">
+                <ProcessAutomationVisual />
               </div>
             </div>
+          </Card>
 
-            <div className="frame">
-              <Spotlight className="frame-inner p-6 sm:p-8 flex flex-col justify-between" spotlightColor={SPOT}>
-                <div className="mb-2">
-                  <h3 className="text-xl text-ink font-medium mb-2">Technical Strategy</h3>
-                  <p className="text-muted text-[13px]">We guide organizations through digital transformation, from architectural audits to AI implementation roadmaps.</p>
-                </div>
-                <StrategyVisual />
-              </Spotlight>
+          <Card>
+            <div className="p-6 sm:p-10 flex flex-col h-full">
+              <h3 className="text-2xl text-ink font-medium mb-2">Custom software development</h3>
+              <p className="text-muted">Web apps, client portals and internal tools built around how your team works, like the ordering platforms we built for UK legal-services firms.</p>
+              <CodeVisual />
             </div>
+          </Card>
+        </div>
+
+        {/* Middle row */}
+        <div className="grid grid-cols-1 md:grid-cols-[1fr_0.6fr_1fr] gap-6">
+          <Card>
+            <div className="p-6 sm:p-8">
+              <div className="flex items-center justify-between gap-4 mb-2">
+                <h3 className="text-xl text-ink font-medium">AI chatbot development</h3>
+                <span className="flex items-center gap-1.5 text-[12px] text-ok-ink"><span className="live-dot" />Online</span>
+              </div>
+              <p className="text-muted text-[14px] mb-5">Assistants for your website or WhatsApp that answer routine questions from your own documents, and hand the rest to a person.</p>
+              <ChatVisual />
+            </div>
+          </Card>
+
+          <div className="flex flex-col gap-6">
+            <Card className="flex-1">
+              <div className="flex flex-col items-center justify-center text-center p-8 h-full gap-3">
+                <div className="flex -space-x-2">
+                  {MARKETS.map((m) => (
+                    <img key={m.code} src={`/assets/flags/${m.code}.svg`} alt={m.name} title={m.name} width="36" height="36" loading="lazy"
+                         className="w-9 h-9 rounded-full border-2 border-white object-cover shadow-sm" />
+                  ))}
+                </div>
+                <span className="text-lg font-medium text-ink leading-snug">Sri Lanka and abroad</span>
+                <span className="text-[13px] text-muted leading-relaxed">Based in Moratuwa, with support in UK hours</span>
+              </div>
+            </Card>
+
+            <a href="#case" className="frame flex-1 block group">
+              <div className="frame-inner flex flex-col items-center justify-center text-center p-8 gap-2">
+                <span className="text-4xl font-medium text-ink tabular-nums">2</span>
+                <span className="text-[13px] text-muted leading-relaxed">Live legal-services platforms in the UK</span>
+                <span className="text-[13px] font-medium text-accent group-hover:underline underline-offset-4">See the work</span>
+              </div>
+            </a>
           </div>
 
-          {/* BOTTOM GRID */}
-          <div className="grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-6">
-            <div className="frame">
-              <Spotlight className="frame-inner" spotlightColor={SPOT}>
-                <div className="flex flex-col lg:flex-row justify-between gap-10 p-6 sm:p-10 h-full relative">
-                  <div className="flex flex-col gap-6 relative z-10 lg:w-[40%]">
-                    <div>
-                      <h3 className="text-[32px] text-ink font-medium leading-tight mb-4">Data & Workflow Automation</h3>
-                      <p className="text-muted text-[15px] leading-relaxed">We unify data across your ecosystem to power intelligent workflows that move information automatically and accurately.</p>
-                    </div>
-                    <div className="flex flex-col gap-3">
-                      <Point>Data pipeline setup</Point>
-                      <Point>Cross-platform automation</Point>
-                    </div>
-                  </div>
-                  <div className="flex-1 flex items-center">
-                    <DataPipelineVisual />
-                  </div>
-                </div>
-              </Spotlight>
+          <Card>
+            <div className="p-6 sm:p-8 flex flex-col h-full">
+              <h3 className="text-xl text-ink font-medium mb-2">Technical strategy</h3>
+              <p className="text-muted text-[14px]">Not sure what to build yet? We review what you have and write a plan you can price: the scope, the order of work and what each part costs.</p>
+              <StrategyVisual />
             </div>
+          </Card>
+        </div>
 
-            <div className="frame">
-              <Spotlight className="frame-inner bg-[radial-gradient(ellipse_at_top,#eaf3fc,transparent_70%)]" spotlightColor={SPOT}>
-                <div className="p-6 sm:p-10 flex flex-col justify-center items-center text-center h-full">
-                  <h3 className="text-[32px] sm:text-[38px] text-ink font-medium leading-[1.1] tracking-tight">Need a Bespoke<br />Software Solution?</h3>
-                  <SlotsVisual />
-                  <div className="mt-8 flex flex-col items-center gap-4 w-full">
-                    <PrimaryLink href="#ready-to-start" className="w-full max-w-sm">Schedule a Consultation</PrimaryLink>
-                    <div className="text-[12px] text-muted">Only 20–30 min. Friendly chat, no pressure.</div>
-                  </div>
+        {/* Bottom row */}
+        <div className="grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-6">
+          <Card>
+            <div className="flex flex-col lg:flex-row justify-between gap-10 p-6 sm:p-10 h-full">
+              <div className="flex flex-col gap-6 lg:w-[40%]">
+                <div>
+                  <h3 className="text-[28px] sm:text-[32px] text-ink font-medium leading-tight mb-4">Data and CRM integration</h3>
+                  <p className="text-muted text-[15px] leading-relaxed">We connect your spreadsheets, CRM and database, so data moves on its own and your reports arrive on time.</p>
                 </div>
-              </Spotlight>
+                <div className="flex flex-col gap-3">
+                  <Point>Data pipelines</Point>
+                  <Point>CRM set-up and integration</Point>
+                </div>
+              </div>
+              <div className="flex-1 flex items-center">
+                <DataPipelineVisual />
+              </div>
             </div>
-          </div>
+          </Card>
+
+          <Card>
+            <div className="p-6 sm:p-10 flex flex-col justify-center items-center text-center h-full">
+              <h3 className="text-[28px] sm:text-[34px] text-ink font-medium leading-[1.15] tracking-tight">Not sure where to start?</h3>
+              <SlotsVisual />
+              <div className="mt-8 flex flex-col items-center gap-4 w-full">
+                <PrimaryLink href="#ready-to-start" className="w-full max-w-sm">Book a call</PrimaryLink>
+                <div className="text-[13px] text-muted">20 to 30 minutes. No pressure.</div>
+              </div>
+            </div>
+          </Card>
         </div>
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);

@@ -1,5 +1,4 @@
-import { motion, useReducedMotion } from "framer-motion";
-import { PrimaryLink } from "./ui";
+import { PrimaryLink, SectionLabel } from "./ui";
 
 const stack1 = [
   { name: "LangChain", icon: "/assets/tools/langchain.svg" },
@@ -42,24 +41,23 @@ const stack3 = [
   { name: "Figma", icon: "/assets/tools/figma.svg" },
 ];
 
-const MarqueeRow = ({ items, direction = "left", duration = 20 }: { items: typeof stack1, direction?: "left" | "right", duration?: number }) => {
-  const reduced = useReducedMotion();
+// Two copies of the list scroll by half their width, so the loop has no seam.
+// The reduced-motion rule in index.css stops it.
+const MarqueeRow = ({ items, direction = "left", duration = 40 }: { items: typeof stack1, direction?: "left" | "right", duration?: number }) => {
   return (
     <div className="tech-stack-info">
       <div className="tech-stack-marquee-list">
-        <motion.div
-          animate={reduced ? undefined : { x: direction === "left" ? [0, "-50%"] : ["-50%", 0] }}
-          transition={{ duration, repeat: Infinity, ease: "linear" }}
-          className="flex gap-[30px] whitespace-nowrap"
+        <div
+          className={`marquee ${direction === "right" ? "right" : ""} flex w-max gap-[30px] pr-[30px] whitespace-nowrap`}
+          style={{ ["--marquee-duration" as string]: `${duration}s` }}
         >
-          {/* We need at least 4 copies to ensure no gaps during animation if the list is short */}
-          {[...items, ...items, ...items, ...items].map((item, i) => (
+          {[...items, ...items].map((item, i) => (
             <div key={`${item.name}-${i}`} className="tech-stack-item" aria-hidden={i >= items.length ? "true" : undefined}>
               <img src={item.icon} className="tech-stack-icon" alt="" width="22" height="22" loading="lazy" />
               <div className="tech-stack-text">{item.name}</div>
             </div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </div>
   );
@@ -72,13 +70,9 @@ export const TechStack = () => {
         <div className="container">
           <div className="section-title-wrap mb-12">
             <div className="opacity-100 flex flex-col items-center">
-              <div className="pre-title-wrap">
-                <div className="pre-title-line"></div>
-                <div className="pre-title">PLATFORMS WE USE</div>
-                <div className="pre-title-line"></div>
-              </div>
+              <SectionLabel>Platforms</SectionLabel>
               <h2 className="tech-stack-title heading-ink text-4xl md:text-5xl font-medium mt-8 text-center tracking-tight">
-                Battle Tested Tools
+                Tools we build with
               </h2>
             </div>
           </div>
@@ -96,7 +90,7 @@ export const TechStack = () => {
             
             <div className="tech-stack-cta">
               <div className="relative">
-                <PrimaryLink href="#ready-to-start">Turn This Stack Into Results</PrimaryLink>
+                <PrimaryLink href="#ready-to-start">Start a project</PrimaryLink>
               </div>
             </div>
           </div>
@@ -104,7 +98,7 @@ export const TechStack = () => {
 
         <div className="container">
           <div className="tech-stack-info-text mt-16">
-            We use this stack to engineer high-performance systems — not experiments.
+            We pick tools your team can keep running after we hand over.
           </div>
         </div>
       </div>

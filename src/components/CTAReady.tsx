@@ -1,11 +1,8 @@
-import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "preact/hooks";
 import { ArrowUpRight, CheckCircle } from "lucide-react";
 
 const field = "w-full bg-white border border-line rounded-xl py-3.5 px-5 text-sm text-ink placeholder:text-muted/60 focus:border-accent focus:ring-4 focus:ring-accent/10 transition disabled:opacity-60";
 const label = "block text-[12px] font-medium text-ink-2 mb-1.5 text-left";
-import DecryptedText from "./reactbits/DecryptedText";
-import ShinyText from "./reactbits/ShinyText";
 
 type FormState = "idle" | "loading" | "success" | "error";
 
@@ -57,69 +54,34 @@ export const CTAReady = () => {
       {/* Light ground: a soft blue light behind the form */}
       <div className="absolute inset-0 z-0 pointer-events-none" aria-hidden="true">
         <div className="absolute inset-0 [background-image:linear-gradient(#e3e8f0_1px,transparent_1px),linear-gradient(90deg,#e3e8f0_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_50%_55%_at_50%_50%,#000_10%,transparent_75%)] opacity-60"></div>
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_45%_40%_at_50%_45%,rgba(42,143,212,0.14),transparent_70%)]"></div>
       </div>
 
       {/* Content */}
       <div className="split-cta-content relative z-10 w-full max-w-[620px] px-6">
-        <AnimatePresence mode="wait">
           {state === "success" ? (
-            <motion.div
-              key="success"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="flex flex-col items-center gap-6 text-center"
-            >
+            <div className="rise-in flex flex-col items-center gap-6 text-center">
               <div className="w-16 h-16 rounded-full bg-[#e7f6ee] border border-[#bfe3cd] flex items-center justify-center">
                 <CheckCircle size={28} className="text-ok" />
               </div>
-              <h2 className="text-4xl md:text-5xl font-medium leading-[1.2]">
-                <ShinyText text="Message received." speed={3} color="#0d1424" shineColor="#2a8fd4" className="text-4xl md:text-5xl font-medium" />
-              </h2>
-              <p className="text-muted text-lg leading-[1.4]">
-                We'll be back in touch within 1 business day. Check your inbox for a confirmation.
+              <h2 className="text-4xl md:text-5xl font-medium leading-[1.2] text-ink">Message received</h2>
+              <p className="text-muted text-lg leading-[1.5]">
+                We'll reply within one business day. Check your inbox for a confirmation.
               </p>
-            </motion.div>
+            </div>
           ) : (
-            <motion.div
-              key="form"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className="flex flex-col items-center gap-8"
-            >
-              {/* Heading */}
-              <motion.div
-                className="flex flex-col gap-3 items-center text-center"
-                initial={{ opacity: 0, y: 28 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <h2 className="text-4xl md:text-5xl font-medium leading-[1.2] max-w-[420px] text-ink text-center">
-                  <DecryptedText
-                    text="Ready to Start Your Next Big Project?"
-                    animateOn="view"
-                    sequential={true}
-                    revealDirection="start"
-                    speed={22}
-                    className="text-ink"
-                    encryptedClassName="text-accent/60"
-                    parentClassName="justify-center flex-wrap"
-                  />
+            <div className="flex flex-col items-center gap-8">
+              <div className="flex flex-col gap-4 items-center text-center">
+                <h2 className="text-4xl md:text-5xl font-medium leading-[1.15] max-w-[520px] text-ink">
+                  Tell us what you want to build
                 </h2>
-                <p className="text-muted text-[1.125rem] leading-[1.3] max-w-[500px]">
-                  Tell us what you're building. We'll reply within 1 business day — no jargon, no pressure.
+                <p className="text-muted text-[1.125rem] leading-[1.5] max-w-[500px]">
+                  A website, an app, a chatbot or one workflow to automate. We reply within one business day with next steps, in plain words.
                 </p>
-              </motion.div>
+              </div>
 
-              {/* Contact Form */}
-              <motion.form
+              <form
                 onSubmit={handleSubmit}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-                className="w-full flex flex-col gap-4 p-5 sm:p-6 rounded-[20px] bg-white/80 backdrop-blur border border-line shadow-[0_0_0_6px_#eef1f5,0_24px_60px_-30px_rgba(16,24,40,0.3)]"
+                className="w-full flex flex-col gap-4 p-5 sm:p-6 rounded-[20px] bg-white border border-line shadow-[0_0_0_6px_#eef1f5,0_24px_60px_-30px_rgba(16,24,40,0.25)]"
               >
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <label className="block"><span className={label}>Name</span><input
@@ -152,7 +114,7 @@ export const CTAReady = () => {
                   required
                   rows={4}
                   disabled={state === "loading"}
-                  placeholder="Tell us about your project — what are you building and what's the challenge?"
+                  placeholder="What do you want to build, and what is slowing you down today?"
                   className={`${field} resize-none`}
                 /></label>
 
@@ -167,24 +129,23 @@ export const CTAReady = () => {
                 >
                   {state === "loading" ? (
                     <>
-                      <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                      <span className="relative z-10">Sending...</span>
+                      <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" aria-hidden="true" />
+                      <span>Sending</span>
                     </>
                   ) : (
                     <>
-                      <span className="btn-arrow"><ArrowUpRight size={14} /></span>
-                      <span className="relative z-10">Send Message</span>
+                      <span>Send message</span>
+                      <span className="btn-arrow" aria-hidden="true"><ArrowUpRight size={16} strokeWidth={1.75} /></span>
                     </>
                   )}
                 </button>
 
-                <p className="font-mono text-[10px] text-muted uppercase tracking-widest text-center">
-                  20–30 min call to follow. No pressure.
+                <p className="text-[13px] text-muted text-center">
+                  Or write to <a href="mailto:hello@critico.live" className="text-ink-2 underline underline-offset-4 decoration-line-strong hover:text-accent">hello@critico.live</a>
                 </p>
-              </motion.form>
-            </motion.div>
+              </form>
+            </div>
           )}
-        </AnimatePresence>
       </div>
     </section>
   );

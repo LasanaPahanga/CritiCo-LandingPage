@@ -1,67 +1,52 @@
-import { motion } from "framer-motion";
 import { Search, DraftingCompass, Code2, Gauge, Check, ChevronRight } from "lucide-react";
-import { IconTile, PrimaryLink, useInView } from "./ui";
+import { IconTile, PrimaryLink } from "./ui";
 
 const steps = [
   {
-    number: "Step - 01",
+    number: "Step 01",
     Icon: Search,
-    title: "Discovery & Consultation",
-    desc: "We begin by understanding your business goals, challenges, and where technology or AI can drive measurable impact.",
-    listText: "Identify automation opportunities",
+    title: "Map the problem",
+    desc: "What you sell, who uses it and what already exists, so we don't rebuild the wrong thing.",
+    listText: "Where the work goes",
     kind: "phases" as const,
-    listItems: ["Discovery", "Planning", "Development", "Optimization", "Review"],
+    listItems: ["Map", "Plan", "Build", "Launch", "Support"],
   },
   {
-    number: "Step - 02",
+    number: "Step 02",
     Icon: DraftingCompass,
-    title: "Strategy & Blueprint",
-    desc: "We create a detailed roadmap outlining software architecture, AI solutions, and seamless integration points.",
-    listText: "Build your strategy blueprint",
+    title: "Agree the plan",
+    desc: "Scope, milestones and ownership, written down. You know the cost of done before we start.",
+    listText: "What you sign off",
     kind: "checklist" as const,
     listItems: [
-      "Outline project scope and success metrics",
-      "Map AI workflow architecture",
-      "Approve the final implementation plan",
+      "A written scope and a fixed price",
+      "Milestones, each with something you can click through",
+      "Who owns what: code, domain, hosting and logins in your name",
     ],
   },
   {
-    number: "Step - 03",
+    number: "Step 03",
     Icon: Code2,
-    title: "Development & Implementation",
-    desc: "Our engineers and specialists build and deploy your custom solution, engineered for scale and high performance.",
-    listText: "Design, build, and test your solution",
+    title: "Build and show",
+    desc: "Short cycles. You click real software early, not a slide deck at the end.",
+    listText: "How the build runs",
     kind: "text" as const,
-    listItems: ["Our engineers bring the plan to life, developing custom AI agents, automation pipelines, and chat systems. Each component is integrated with your internal tools and tested before it goes live."],
+    listItems: ["We build the app, the automation or the assistant in short cycles and show you working software at each milestone. One short written update every week, in one channel. Each part is connected to your tools and tested before it goes live."],
   },
   {
-    number: "Step - 04",
+    number: "Step 04",
     Icon: Gauge,
-    title: "Optimization & Support",
-    desc: "After deployment, we monitor performance, refine workflows, and provide ongoing support.",
-    listText: "Continuous improvement and support",
-    kind: "metrics" as const,
-    listItems: ["Task success rate", "Response accuracy", "Processing speed"],
+    title: "Launch and stay",
+    desc: "Go live with monitoring and a short runway of support, so the first week isn't a fire drill.",
+    listText: "After launch",
+    kind: "checklist" as const,
+    listItems: [
+      "Monitoring from the first day",
+      "A named contact and a reply within one business day",
+      "A monthly care plan for hosting, backups and changes, if you want one",
+    ],
   },
 ];
-
-const Metrics = ({ items }: { items: string[] }) => {
-  const [ref, inView] = useInView<HTMLDivElement>(0.5);
-  const widths = [92, 88, 80];
-  return (
-    <div ref={ref} className="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full">
-      {items.map((m, i) => (
-        <div key={m} className="flex flex-col gap-2">
-          <span className="text-[12px] text-muted">{m}</span>
-          <div className="h-1.5 rounded-full bg-[#e6ebf1] overflow-hidden" aria-hidden="true">
-            <div className="h-full rounded-full bg-gradient-to-r from-accent-bright to-accent transition-[width] duration-1000 ease-out"
-                 style={{ width: inView ? `${widths[i]}%` : "8%", transitionDelay: `${i * 150}ms` }} />
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-};
 
 export const Process = () => {
   return (
@@ -69,39 +54,26 @@ export const Process = () => {
       <div className="container max-w-[1260px] mx-auto px-6">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.5fr] gap-20 items-start">
 
-          <motion.div
-            className="lg:sticky lg:top-32 h-fit max-w-[400px]"
-            initial={{ opacity: 0, x: -24 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          >
+          <div className="lg:sticky lg:top-32 h-fit max-w-[400px]">
             <div className="space-y-8">
-              <h2 className="heading-ink text-4xl md:text-5xl font-medium tracking-tight pb-1">
-                From Strategy to <br /> Scalable Solutions
+              <h2 className="heading-ink text-4xl md:text-5xl font-medium tracking-tight leading-[1.1]">
+                How a project runs
               </h2>
               <p className="text-muted text-lg leading-relaxed">
-                A framework that unites human insight with automation to drive growth at every stage.
+                Four steps, each ending in something you can see: a written plan, working software, a live launch.
               </p>
-              <PrimaryLink href="#ready-to-start">Start a Project</PrimaryLink>
+              <PrimaryLink href="#ready-to-start">Start a project</PrimaryLink>
             </div>
-          </motion.div>
+          </div>
 
           <div className="flex flex-col gap-14">
-            {steps.map((step, i) => (
-              <motion.div
-                key={step.number}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 0.7, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
-                className="frame"
-              >
+            {steps.map((step) => (
+              <div key={step.number} className="frame">
                 <div className="frame-inner overflow-hidden">
                   <div className="p-6 sm:p-10 flex flex-col gap-5">
                     <div className="flex items-center gap-4">
                       <IconTile size={44}><step.Icon size={20} strokeWidth={1.6} /></IconTile>
-                      <div className="font-mono text-[11px] text-muted uppercase tracking-wider">[ {step.number} ]</div>
+                      <div className="font-mono text-[13px] text-muted">{step.number}</div>
                     </div>
                     <h3 className="text-2xl text-ink font-medium">{step.title}</h3>
                     <p className="text-muted leading-relaxed">{step.desc}</p>
@@ -111,7 +83,7 @@ export const Process = () => {
                     <span className="absolute -top-4 right-10 w-8 h-8 rounded-full bg-white border border-line flex items-center justify-center shadow-sm text-accent" aria-hidden="true">
                       <step.Icon size={14} strokeWidth={1.75} />
                     </span>
-                    <div className="text-[13px] font-semibold text-ink-2 uppercase tracking-wider mb-5">
+                    <div className="text-[14px] font-medium text-ink-2 mb-4">
                       {step.listText}
                     </div>
 
@@ -136,10 +108,9 @@ export const Process = () => {
                       </ul>
                     )}
                     {step.kind === "text" && <p className="text-[13px] text-ink-2 leading-relaxed">{step.listItems[0]}</p>}
-                    {step.kind === "metrics" && <Metrics items={step.listItems} />}
                   </div>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
 

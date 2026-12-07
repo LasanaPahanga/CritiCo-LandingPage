@@ -58,17 +58,18 @@ export const ToolIcon = ({ name, label, size = 40, className = "" }: { name: str
   </span>
 );
 
-export const SectionLabel = ({ children }: { children: ComponentChildren }) => (
-  <div className="pre-title-wrap">
+/** The small label above a section heading, between two hairlines. */
+export const SectionLabel = ({ children, className = "" }: { children: ComponentChildren; className?: string }) => (
+  <div className={`pre-title-wrap ${className}`}>
     <div className="pre-title-line" />
-    <div className="font-mono text-[11px] tracking-[0.25em] uppercase font-medium text-muted">{children}</div>
+    <div className="pre-title">{children}</div>
     <div className="pre-title-line" />
   </div>
 );
 
 export const PrimaryLink = ({ href, children, className = "" }: { href: string; children: ComponentChildren; className?: string }) => (
   <a href={href} className={`btn-primary ${className}`}>
-    <span className="btn-arrow"><ArrowUpRight size={14} /></span>
-    <span className="relative z-10 whitespace-nowrap">{children}</span>
+    <span className="whitespace-nowrap">{children}</span>
+    <span className="btn-arrow" aria-hidden="true"><ArrowUpRight size={16} strokeWidth={1.75} /></span>
   </a>
 );

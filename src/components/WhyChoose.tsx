@@ -1,25 +1,23 @@
-import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from "preact/hooks";
 import {
-  ArrowUp, Paperclip, Plus, Mic, Target, PlugZap, Handshake, Rocket, Sparkles, ServerCog, BellRing, Cloud,
+  ArrowUp, Paperclip, Plus, Mic, KeyRound, FileText, Milestone, UserCheck, ServerCog, BellRing, Cloud,
   BookOpenText, Bot, UsersRound, Link2, Combine, Send,
 } from "lucide-react";
-import ShinyText from "./reactbits/ShinyText";
-import Spotlight from "./reactbits/Spotlight";
-import { IconTile, ToolIcon, useInView, usePrefersReducedMotion } from "./ui";
+import { IconTile, SectionLabel, ToolIcon, useInView, usePrefersReducedMotion } from "./ui";
 
+// The studio's own terms of work
 const features = [
-  { Icon: Target, title: "Custom Strategies", desc: "Tailored solutions that align with your goals, not one-size-fits-all templates." },
-  { Icon: PlugZap, title: "Seamless Integration", desc: "We connect AI with your tools, data, and workflows for instant adoption." },
-  { Icon: Handshake, title: "Human + AI Approach", desc: "Balanced solutions that combine automation with real oversight." },
-  { Icon: Rocket, title: "End-to-End Delivery", desc: "From idea to deployment, we handle strategy, development, and optimization." },
+  { Icon: KeyRound, title: "You own everything", desc: "Domain, hosting, code and every login are in your name from day one." },
+  { Icon: FileText, title: "Fixed price, written scope", desc: "Anything extra is quoted in writing before work starts." },
+  { Icon: Milestone, title: "Pay as you see progress", desc: "Payments are tied to milestones you can click through." },
+  { Icon: UserCheck, title: "AI that a person checks", desc: "We test it on your real customer questions, and a person reviews it." },
 ];
 
 type Tool = { icon: string; label: string };
 type Scenario = {
   chip: string;
   prompt: string;
-  plan: { Icon: typeof Target; text: string }[];
+  plan: { Icon: typeof KeyRound; text: string }[];
   tools: Tool[];
 };
 
@@ -130,12 +128,7 @@ const Composer = () => {
     <div ref={ref} className="w-full flex flex-col items-center"
          onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
       {/* Composer */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className="z-10 w-full max-w-[650px] p-5 sm:p-6 rounded-[24px] bg-white/90 backdrop-blur-sm border border-line shadow-[0_0_0_6px_#eef1f5,0_24px_60px_-30px_rgba(16,24,40,0.35)]"
-      >
+      <div className="z-10 w-full max-w-[650px] p-5 sm:p-6 rounded-[24px] bg-white border border-line shadow-[0_0_0_6px_#eef1f5,0_24px_60px_-30px_rgba(16,24,40,0.25)]">
         <div className="relative min-h-[300px] sm:min-h-[200px]">
           {userMode ? (
             <label className="block">
@@ -158,7 +151,7 @@ const Composer = () => {
               {phase === "typing" && <span className="caret" aria-hidden="true" />}
               {phase === "thinking" && (
                 <span className="mt-5 flex items-center gap-2 text-[12px] text-muted" aria-hidden="true">
-                  <Sparkles size={14} className="text-accent animate-pulse" /> CritiCo is drafting a plan
+                  CritiCo is drafting a plan
                   <span className="flex gap-1 ml-1"><span className="typing-dot" /><span className="typing-dot" /><span className="typing-dot" /></span>
                 </span>
               )}
@@ -173,7 +166,7 @@ const Composer = () => {
                 <ol className="flex flex-col gap-2 w-full">
                   {scenario.plan.map(({ Icon, text }, i) => (
                     <li key={text}
-                        className={`flex items-center gap-3 text-[13px] text-ink-2 transition-all duration-500 ${i < planShown ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-2"}`}>
+                        className={`flex items-center gap-3 text-[13px] text-ink-2 transition-[opacity,transform] duration-500 ${i < planShown ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-2"}`}>
                       <IconTile size={28} className="rounded-lg"><Icon size={14} strokeWidth={1.75} /></IconTile>
                       <span><span className="font-mono text-[10px] text-muted mr-1.5">0{i + 1}</span>{text}</span>
                     </li>
@@ -202,33 +195,27 @@ const Composer = () => {
               type="button"
               onClick={sendOwn}
               aria-label="Send this question to the CritiCo team"
-              className={`w-12 h-12 rounded-full flex items-center justify-center text-white bg-gradient-to-b from-[#1f72c2] to-[#1a56a8] shadow-[0_8px_18px_-8px_rgba(31,98,184,0.8)] transition-transform duration-200 hover:-translate-y-0.5 active:scale-95 ${phase === "thinking" && !userMode ? "scale-90" : ""}`}
+              className={`w-12 h-12 rounded-full flex items-center justify-center text-white bg-accent hover:bg-[#1a5fae] transition-[transform,background-color] duration-200 active:scale-95 ${phase === "thinking" && !userMode ? "scale-90" : ""}`}
             >
               <ArrowUp size={17} strokeWidth={2.25} />
             </button>
           </div>
         </div>
-      </motion.div>
+      </div>
 
       {/* Stack bar: the tools this answer would use */}
-      <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ delay: 0.2 }}
-        className="z-0 w-full max-w-[460px] px-5 py-3.5 rounded-b-[24px] bg-white/70 backdrop-blur-md border border-line border-t-0 -mt-[1px] shadow-[0_5px_0_6px_#eef1f5]"
-      >
+      <div className="z-0 w-full max-w-[460px] px-5 py-3.5 rounded-b-[24px] bg-white border border-line border-t-0 -mt-[1px] shadow-[0_5px_0_6px_#eef1f5]">
         <div className="flex items-center justify-between gap-3">
-          <div className="text-[11px] font-mono text-muted uppercase tracking-wider">We plug into your stack:</div>
+          <div className="text-[13px] text-muted">Works with your tools</div>
           <div className="flex items-center gap-1.5" key={idx}>
             {scenario.tools.map((t, i) => (
-              <motion.span key={t.icon} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.08 }}>
+              <span key={t.icon} className="rise-in" style={{ animationDelay: `${i * 80}ms` }}>
                 <ToolIcon name={t.icon} label={t.label} size={28} className="rounded-lg" />
-              </motion.span>
+              </span>
             ))}
           </div>
         </div>
-      </motion.div>
+      </div>
 
       {/* Suggested questions */}
       <div className="mt-8 flex flex-wrap justify-center gap-2">
@@ -238,7 +225,7 @@ const Composer = () => {
             type="button"
             onClick={() => pick(i)}
             aria-pressed={!userMode && i === idx}
-            className={`min-h-[44px] px-4 rounded-full border text-[13px] transition-all duration-200 hover:-translate-y-0.5 ${!userMode && i === idx ? "bg-accent-soft border-[#b9d3ef] text-accent" : "bg-white border-line text-ink-2 hover:border-[#c7d7ec]"}`}
+            className={`min-h-[44px] px-4 rounded-full border text-[13px] transition-colors duration-200 ${!userMode && i === idx ? "bg-accent-soft border-[#b9d3ef] text-accent" : "bg-white border-line text-ink-2 hover:border-[#c7d7ec]"}`}
           >
             {s.chip}
           </button>
@@ -247,7 +234,7 @@ const Composer = () => {
           type="button"
           onClick={() => { setUserMode(true); setDraft(""); }}
           aria-pressed={userMode}
-          className={`min-h-[44px] px-4 rounded-full border text-[13px] transition-all duration-200 hover:-translate-y-0.5 ${userMode ? "bg-accent-soft border-[#b9d3ef] text-accent" : "bg-white border-dashed border-line-strong text-muted hover:text-ink-2"}`}
+          className={`min-h-[44px] px-4 rounded-full border text-[13px] transition-colors duration-200 ${userMode ? "bg-accent-soft border-[#b9d3ef] text-accent" : "bg-white border-dashed border-line-strong text-muted hover:text-ink-2"}`}
         >
           Ask your own
         </button>
@@ -256,61 +243,34 @@ const Composer = () => {
   );
 };
 
-export const WhyChoose = () => {
-  return (
-    <section id="why-choose" className="choose-section py-24 bg-paper relative overflow-hidden">
-      <div className="container max-w-[1260px] mx-auto px-6">
+export const WhyChoose = () => (
+  <section id="why-choose" className="choose-section py-24 bg-paper relative overflow-hidden">
+    <div className="container max-w-[1260px] mx-auto px-6">
 
-        <motion.div
-          className="flex flex-col items-center text-center gap-6 mb-16"
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <div className="pre-title-wrap flex items-center gap-4">
-            <div className="pre-title-line" />
-            <ShinyText text="WHY CHOOSE US" speed={4} color="#4b5565" shineColor="#2a8fd4" className="font-mono text-[11px] tracking-[0.3em] uppercase" />
-            <div className="pre-title-line" />
-          </div>
-          <h2 className="heading-ink text-4xl md:text-5xl font-medium tracking-tight max-w-3xl pb-1">
-            High-Performance Software & Intelligent Systems
-          </h2>
-          <p className="text-muted text-lg max-w-2xl leading-relaxed">
-            We're a team of software architects, engineers, and AI strategists building the digital infrastructure that moves modern companies forward.
-          </p>
-        </motion.div>
-
-        <div className="relative flex flex-col items-center justify-center mb-24 min-h-[460px]">
-          <div className="absolute inset-0 pointer-events-none [background-image:radial-gradient(circle_at_1px_1px,#d5dce6_1px,transparent_0)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_55%_60%_at_50%_45%,#000_20%,transparent_75%)]" aria-hidden="true" />
-          <div className="absolute left-1/2 top-[40%] -translate-x-1/2 -translate-y-1/2 w-[520px] h-[320px] rounded-full bg-[radial-gradient(closest-side,rgba(42,143,212,0.14),transparent)] pointer-events-none" aria-hidden="true" />
-          <Composer />
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {features.map(({ Icon, title, desc }, i) => (
-            <motion.div
-              key={title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              className="group"
-            >
-              <Spotlight
-                className="h-full flex flex-col items-center text-center gap-5 p-8 rounded-[20px] border border-line bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:border-[#c7d7ec] group-hover:shadow-[0_18px_40px_-24px_rgba(16,24,40,0.3)]"
-                spotlightColor="rgba(42,143,212,0.07)"
-              >
-                <IconTile size={52} className="rounded-2xl transition-transform duration-300 group-hover:scale-105">
-                  <Icon size={22} strokeWidth={1.6} />
-                </IconTile>
-                <h3 className="text-xl font-medium text-ink">{title}</h3>
-                <p className="text-[14px] text-muted leading-relaxed max-w-[220px]">{desc}</p>
-              </Spotlight>
-            </motion.div>
-          ))}
-        </div>
+      <div className="flex flex-col items-center text-center gap-6 mb-16">
+        <SectionLabel>Why CritiCo</SectionLabel>
+        <h2 className="heading-ink text-4xl md:text-5xl font-medium tracking-tight leading-[1.1] max-w-3xl">
+          Software built around how your business works
+        </h2>
+        <p className="text-muted text-lg max-w-2xl leading-relaxed">
+          Tell us what slows your team down. We write the plan, build it in short cycles you can click through, and stay on after launch. Try one of the questions below, or ask your own.
+        </p>
       </div>
-    </section>
-  );
-};
+
+      <div className="relative flex flex-col items-center justify-center mb-24 min-h-[460px]">
+        <div className="absolute inset-0 pointer-events-none [background-image:radial-gradient(circle_at_1px_1px,#d5dce6_1px,transparent_0)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_55%_60%_at_50%_45%,#000_20%,transparent_75%)]" aria-hidden="true" />
+        <Composer />
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {features.map(({ Icon, title, desc }) => (
+          <div key={title} className="h-full flex flex-col items-start gap-4 p-6 rounded-[16px] border border-line bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)] transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-[#c7d7ec]">
+            <IconTile size={44}><Icon size={18} strokeWidth={1.5} /></IconTile>
+            <h3 className="text-lg font-medium text-ink">{title}</h3>
+            <p className="text-[14px] text-muted leading-relaxed">{desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+);

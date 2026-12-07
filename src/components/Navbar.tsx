@@ -1,5 +1,4 @@
 import { useState, useEffect } from "preact/hooks";
-import { motion, AnimatePresence } from "framer-motion";
 
 export const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -31,24 +30,21 @@ export const Navbar = () => {
   }, []);
 
   const links = [
-    { name: "Expertise", href: "#service", id: "service" },
-    { name: "Why Us", href: "#why-choose", id: "why-choose" },
+    { name: "Services", href: "#service", id: "service" },
+    { name: "Why us", href: "#why-choose", id: "why-choose" },
     { name: "Process", href: "#process", id: "process" },
-    { name: "Tech Stack", href: "#tech", id: "tech" },
-    { name: "Success Stories", href: "#case", id: "case" },
-    { name: "FAQs", href: "#faq", id: "faq" }
+    { name: "Tools", href: "#tech", id: "tech" },
+    { name: "Our work", href: "#case", id: "case" },
+    { name: "FAQ", href: "#faq", id: "faq" }
   ];
 
   return (
-    <nav className="fixed bottom-10 left-0 right-0 z-[100] transition-all duration-500">
+    <nav className="fixed bottom-10 left-0 right-0 z-[100]" aria-label="Main">
       <div className="container max-w-[1260px] mx-auto px-6 relative">
-        <motion.div
-          className="navbar-inner-wrap relative border backdrop-blur-xl shadow-[0_12px_32px_-12px_rgba(16,24,40,0.25)] flex justify-between items-center h-16 transition-all duration-500"
-          animate={{
-            borderColor: scrolled ? "rgba(208,214,224,1)" : "rgba(228,231,236,0.9)",
-            backgroundColor: scrolled ? "rgba(255,255,255,0.96)" : "rgba(255,255,255,0.78)",
-          }}
-          transition={{ duration: 0.4 }}
+        <div
+          className={`navbar-inner-wrap relative border backdrop-blur-xl shadow-[0_12px_32px_-12px_rgba(16,24,40,0.25)] flex justify-between items-center h-16 transition-colors duration-300 ${
+            scrolled ? "border-line-strong bg-white/95" : "border-line/90 bg-white/80"
+          }`}
         >
 
           {/* Left Nav (Desktop) */}
@@ -57,7 +53,7 @@ export const Navbar = () => {
               <a
                 key={link.name}
                 href={link.href}
-                className={`nav-link whitespace-nowrap transition-all duration-200 ${
+                className={`nav-link whitespace-nowrap ${
                   activeSection === link.id
                     ? "bg-accent-soft text-accent shadow-[inset_0_0_0_1px_#c9dcf2]"
                     : "text-muted hover:text-ink"
@@ -85,7 +81,7 @@ export const Navbar = () => {
               <a
                 key={link.name}
                 href={link.href}
-                className={`nav-link whitespace-nowrap transition-all duration-200 ${
+                className={`nav-link whitespace-nowrap ${
                   activeSection === link.id
                     ? "bg-accent-soft text-accent shadow-[inset_0_0_0_1px_#c9dcf2]"
                     : "text-muted hover:text-ink"
@@ -110,19 +106,12 @@ export const Navbar = () => {
             </button>
           </div>
 
-        </motion.div>
+        </div>
       </div>
 
-      {/* Mobile Menu Overlay */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 20 }}
-            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute bottom-full left-6 right-6 mb-4 lg:hidden"
-          >
+      {/* Mobile menu */}
+      {isOpen && (
+          <div className="rise-in absolute bottom-full left-6 right-6 mb-4 lg:hidden" style={{ animationDuration: ".2s" }}>
             <div className="p-8 rounded-[20px] bg-white/95 backdrop-blur-2xl border border-line shadow-[0_20px_50px_-20px_rgba(16,24,40,0.35)]">
               <div className="flex flex-col gap-4 items-center">
                 {links.map(link => (
@@ -141,9 +130,8 @@ export const Navbar = () => {
                 ))}
               </div>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+      )}
     </nav>
   );
 };

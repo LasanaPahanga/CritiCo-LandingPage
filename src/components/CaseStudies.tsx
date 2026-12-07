@@ -1,211 +1,89 @@
-import { motion, AnimatePresence } from "framer-motion";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useState, useEffect } from "preact/hooks";
+import { ArrowUpRight, Check } from "lucide-react";
+import { cases, type Case } from "../content";
+import { SectionLabel } from "./ui";
 
-const cases = [
-  {
-    title: "AI-Powered Support Automation for a SaaS Company",
-    desc: "We engineered a sophisticated AI support ecosystem for a high-growth SaaS platform, reducing average response times by 70%. By training custom models on their unique product documentation, historical tickets, and evolving FAQs, the system now autonomously resolves 40% of standard inquiries, allowing their human support team to focus on high-priority strategic client needs.",
-    stats: ["70% FASTER SUPPORT REPLIES", "40% REDUCTION IN HUMAN TICKET LOAD", "2 WEEK BUILD TIME"],
-    image: "https://images.unsplash.com/photo-1551434678-e076c223a692?q=80&w=800&auto=format&fit=crop",
-  },
-  {
-    title: "AI-powered product catalog management",
-    desc: "A global e-commerce brand faced bottlenecks in managing thousands of SKU updates. We implemented a custom AI agent that automatically classifies new products, generates SEO-optimized descriptions in multiple languages, and synchronizes inventory across four different platforms. This transformation resulted in 5× faster catalog updates and ensured 100% data consistency across their entire digital storefront.",
-    stats: ["5× FASTER PRODUCT UPDATES", "UNIFIED DATA ACROSS PLATFORMS", "BETTER SEO-READY DESCRIPTIONS"],
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800&auto=format&fit=crop",
-  },
-  {
-    title: "Automating financial reporting workflows",
-    desc: "To eliminate the risk of manual errors in complex financial reporting, we developed an automated pipeline that consolidates data from multiple accounting streams. The AI identifies discrepancies in real-time and generates comprehensive monthly reports 80% faster than their previous manual process. This system provides executive teams with daily verified financial insights without requiring a single manual spreadsheet update.",
-    stats: ["80% FASTER MONTHLY REPORTING", "REDUCED MANUAL SPREADSHEET WORK", "REAL-TIME ERROR DETECTION"],
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop",
-  },
-  {
-    title: "Reducing support workload with AI chatbots",
-    desc: "We deployed a fleet of contextual AI support agents for a fast-growth technology company to manage increasing ticket volumes. Unlike standard chatbots, these agents utilize retrieval-augmented generation to provide human-like, accurate responses based on real-time internal knowledge. This initiative cut ticket volume by 50% and significantly improved customer satisfaction by providing instant, high-quality resolutions 24/7.",
-    stats: ["50% REDUCTION IN TICKET VOLUME", "CONSISTENT, HUMAN-LIKE RESPONSES", "FASTER RESOLUTIONS, AUTOMATED RETRIEVAL"],
-    image: "https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=800&auto=format&fit=crop",
-  }
-];
-
-type Case = (typeof cases)[number];
-
-const Slide = ({ c, sizer = false }: { c: Case; sizer?: boolean }) => (
-              <div className="grid grid-cols-1 lg:grid-cols-[0.85fr_1.15fr] gap-6 items-stretch h-full px-4">
-
-                {/* Image Side */}
-                <div className="relative min-h-[240px] lg:min-h-[380px] rounded-[12px] bg-white shadow-[0_0_0_6px_#eef1f5] overflow-hidden border border-line p-[6px]">
-                  <div className="relative w-full h-full rounded-[8px] overflow-hidden">
-                    <img
-                      loading="lazy"
-                      width="800"
-                      height="533"
-                      src={c.image}
-                      srcSet={`${c.image.replace("w=800", "w=400")} 400w, ${c.image.replace("w=800", "w=640")} 640w, ${c.image} 800w`}
-                      sizes="(min-width: 1024px) 520px, 92vw"
-                      alt={sizer ? "" : c.title}
-                      className="absolute inset-0 w-full h-full object-cover"
-                    />
-                    
-                  </div>
-                </div>
-
-                {/* Content Side */}
-                <div className="relative rounded-[12px] bg-white shadow-[0_0_0_6px_#eef1f5] border border-line p-[6px] flex flex-col h-full">
-                  <div className="flex-1 rounded-[8px] bg-gradient-to-b from-[#fbfcfe] to-white p-8 lg:p-10 flex flex-col justify-center">
-                    <div className="space-y-6">
-                      <h3 className="text-2xl lg:text-[38px] font-medium text-ink leading-[1.2] tracking-tight">
-                        {c.title}
-                      </h3>
-                      <p className="text-muted text-[16px] lg:text-[17px] leading-[1.6] max-w-xl">
-                        {c.desc}
-                      </p>
-                      <div className="flex flex-wrap gap-2">
-                        {c.stats.map(stat => (
-                          <div key={stat} className="px-4 py-2 rounded-full border border-[#cfe0f3] bg-accent-soft text-accent text-[10px] font-mono tracking-[0.08em]">
-                            {stat}
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-              </div>
+/** A screen from the client's live site, in a light browser frame. */
+const Screen = ({ src, alt, host, sizes, eager = false }: { src: string; alt: string; host: string; sizes: string; eager?: boolean }) => (
+  <div className="rounded-[14px] bg-white border border-line shadow-[0_0_0_6px_#eef1f5] overflow-hidden">
+    <div className="flex items-center gap-3 px-4 h-9 border-b border-line bg-[#f8fafc]" aria-hidden="true">
+      <span className="flex gap-1.5">
+        <span className="w-2.5 h-2.5 rounded-full bg-[#dfe4ec]" />
+        <span className="w-2.5 h-2.5 rounded-full bg-[#dfe4ec]" />
+        <span className="w-2.5 h-2.5 rounded-full bg-[#dfe4ec]" />
+      </span>
+      <span className="font-mono text-[11px] text-muted truncate">{host}</span>
+    </div>
+    <img
+      src={`${src}-1200.webp`}
+      srcSet={`${src}-640.webp 640w, ${src}-1200.webp 1200w`}
+      sizes={sizes}
+      width="1200"
+      height="750"
+      alt={alt}
+      loading={eager ? "eager" : "lazy"}
+      decoding="async"
+      className="block w-full h-auto aspect-[1200/750] object-cover object-top"
+    />
+  </div>
 );
 
-export const CaseStudies = () => {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [direction, setDirection] = useState(0);
-  const [isHovered, setIsHovered] = useState(false);
-
-  const next = () => {
-    setDirection(1);
-    setCurrentIndex((prev) => (prev + 1) % cases.length);
-  };
-
-  const prev = () => {
-    setDirection(-1);
-    setCurrentIndex((prev) => (prev - 1 + cases.length) % cases.length);
-  };
-
-  const goTo = (index: number) => {
-    setDirection(index > currentIndex ? 1 : -1);
-    setCurrentIndex(index);
-  };
-
-  // Auto-play — pauses on hover and restarts after manual navigation
-  useEffect(() => {
-    if (isHovered) return;
-    const timer = setInterval(next, 5000);
-    return () => clearInterval(timer);
-  }, [isHovered, currentIndex]);
-
-  const variants = {
-    enter: (direction: number) => ({
-      x: direction > 0 ? 1000 : -1000,
-      opacity: 0
-    }),
-    center: {
-      zIndex: 1,
-      x: 0,
-      opacity: 1
-    },
-    exit: (direction: number) => ({
-      zIndex: 0,
-      x: direction < 0 ? 1000 : -1000,
-      opacity: 0
-    })
-  };
-
-  return (
-    <section className="py-16 bg-paper relative overflow-hidden">
-      <div id="case" className="absolute -top-24"></div>
-      <div className="container max-w-[1260px] mx-auto px-6">
-
-        {/* Header */}
-        <motion.div
-          className="flex flex-row items-end justify-between gap-4 mb-10 px-4"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <div className="space-y-3">
-            <div className="flex items-center gap-3">
-              <div className="pre-title-line"></div>
-              <div className="font-mono text-[10px] tracking-[0.3em] text-muted uppercase">CASE STUDIES</div>
-            </div>
-            <h2 className="text-4xl lg:text-[54px] font-medium tracking-tight heading-ink leading-[1.1] pb-1">
-              Success Stories
-            </h2>
-          </div>
-
-          <div className="flex items-center gap-2 pb-1">
-            <button
-              onClick={prev}
-              className="w-11 h-11 rounded-full border border-line bg-white flex items-center justify-center transition-all hover:border-[#c7d7ec] hover:-translate-y-0.5 active:scale-95 group shadow-sm"
-              aria-label="Previous case study"
-            >
-              <ChevronLeft size={16} strokeWidth={1.5} className="text-muted group-hover:text-accent" />
-            </button>
-            <button
-              onClick={next}
-              className="w-11 h-11 rounded-full border border-line bg-white flex items-center justify-center transition-all hover:border-[#c7d7ec] hover:-translate-y-0.5 active:scale-95 group shadow-sm"
-              aria-label="Next case study"
-            >
-              <ChevronRight size={16} strokeWidth={1.5} className="text-muted group-hover:text-accent" />
-            </button>
-          </div>
-        </motion.div>
-
-        {/* Carousel */}
-        <div
-          className="relative grid lg:min-h-[420px]"
-          onMouseEnter={() => setIsHovered(true)}
-          onMouseLeave={() => setIsHovered(false)}
-        >
-          {cases.map((c) => (
-            <div key={c.title} className="[grid-area:1/1] invisible pointer-events-none" aria-hidden="true">
-              <Slide c={c} sizer />
-            </div>
-          ))}
-          <AnimatePresence initial={false} custom={direction}>
-            <motion.div
-              key={currentIndex}
-              custom={direction}
-              variants={variants}
-              initial="enter"
-              animate="center"
-              exit="exit"
-              transition={{
-                x: { type: "spring", stiffness: 300, damping: 30 },
-                opacity: { duration: 0.2 }
-              }}
-              className="[grid-area:1/1] w-full h-full"
-            >
-              <Slide c={cases[currentIndex]} />
-            </motion.div>
-          </AnimatePresence>
-        </div>
-
-        {/* Dot Navigation */}
-        <div className="flex justify-center items-center gap-0 mt-8 px-4">
-          {cases.map((_, i) => (
-            <button
-              key={i}
-              onClick={() => goTo(i)}
-              aria-label={`Go to case study ${i + 1}`}
-              className="w-11 h-11 flex items-center justify-center group"
-              aria-current={i === currentIndex ? "true" : undefined}
-            >
-              <span className={`h-[3px] rounded-full transition-all duration-300 ${i === currentIndex ? 'w-8 bg-accent' : 'w-3 bg-[#cfd6e0] group-hover:bg-[#aab5c4]'}`} />
-            </button>
-          ))}
-        </div>
-
+const Project = ({ c, flip }: { c: Case; flip: boolean }) => (
+  <article className="grid grid-cols-1 lg:grid-cols-[1.25fr_1fr] gap-10 lg:gap-14 items-center">
+    <div className={`flex flex-col gap-6 ${flip ? "lg:order-2" : ""}`}>
+      <Screen src={c.cover.src} alt={c.cover.alt} host={c.host} sizes="(min-width: 1024px) 660px, 92vw" />
+      <div className={`hidden sm:block w-[62%] -mt-24 relative ${flip ? "self-start lg:-ml-3" : "self-end lg:-mr-3"}`}>
+        <Screen src={c.detail.src} alt={c.detail.alt} host={c.host} sizes="(min-width: 1024px) 410px, 56vw" />
       </div>
-    </section>
-  );
-};
+    </div>
+
+    <div className={`flex flex-col gap-6 ${flip ? "lg:order-1" : ""}`}>
+      <div className="flex flex-col gap-2">
+        <span className="text-[14px] text-muted">{c.name} · {c.sector}</span>
+        <h3 className="text-[28px] lg:text-[34px] font-medium text-ink leading-[1.15] tracking-tight">{c.title}</h3>
+      </div>
+      <p className="text-muted text-[16px] leading-[1.6]">{c.summary}</p>
+      <ul className="flex flex-col gap-3">
+        {c.points.map((p) => (
+          <li key={p} className="flex items-start gap-3">
+            <span className="mt-0.5 w-[18px] h-[18px] rounded-full bg-accent-soft text-accent flex items-center justify-center flex-none">
+              <Check size={11} strokeWidth={3} />
+            </span>
+            <span className="text-[14px] text-ink-2 leading-relaxed">{p}</span>
+          </li>
+        ))}
+      </ul>
+      <div className="flex flex-wrap gap-2">
+        {c.tags.map((t) => (
+          <span key={t} className="px-3 py-1 rounded-full border border-line bg-white text-[12px] text-ink-2">{t}</span>
+        ))}
+      </div>
+      <a href={c.url} target="_blank" rel="noopener" className="inline-flex items-center gap-2 self-start min-h-[44px] text-[15px] font-medium text-ink-2 hover:text-accent transition-colors">
+        <span className="live-dot" aria-hidden="true" />
+        Live at {c.host}
+        <ArrowUpRight size={16} strokeWidth={1.75} aria-hidden="true" />
+        <span className="sr-only">(opens in a new tab)</span>
+      </a>
+    </div>
+  </article>
+);
+
+export const CaseStudies = () => (
+  <section className="py-24 bg-paper relative">
+    <div id="case" className="absolute -top-24" />
+    <div className="container max-w-[1260px] mx-auto px-6">
+      <div className="flex flex-col items-center text-center gap-6 mb-16">
+        <SectionLabel>Our work</SectionLabel>
+        <h2 className="heading-ink text-4xl lg:text-[54px] font-medium tracking-tight leading-[1.1]">
+          Success stories
+        </h2>
+        <p className="text-muted text-lg leading-relaxed max-w-[620px]">
+          Two platforms we designed and built for UK legal-services firms. Both are live and taking orders today.
+        </p>
+      </div>
+
+      <div className="flex flex-col gap-24">
+        {cases.map((c, i) => <Project key={c.name} c={c} flip={i % 2 === 1} />)}
+      </div>
+    </div>
+  </section>
+);

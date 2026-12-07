@@ -10,7 +10,6 @@
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.2.1",
-    "framer-motion": "^12.36.0",
     "lucide-react": "^0.577.0",
     "preact": "^10.28.4",
     "preact-iso": "^2.12.2",
