@@ -1,7 +1,6 @@
 import { Resend } from "resend";
 import type { IncomingMessage, ServerResponse } from "node:http";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
 
 const TEAM_EMAIL = process.env.TEAM_EMAIL ?? "hello@critico.live";
 const FROM_ADDRESS = "CritiCo <noreply@critico.live>";
@@ -53,6 +52,14 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
   const safeName = name.trim().replace(/</g, "&lt;").replace(/>/g, "&gt;");
   const safeMessage = message.trim().replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, "<br>");
 
+  // Read the key per request, so a missing key answers 503 instead of crashing the function
+  if (!process.env.RESEND_API_KEY) {
+    res.writeHead(503);
+    res.end(JSON.stringify({ error: "Email is not configured yet. Please write to hello@critico.live." }));
+    return;
+  }
+  const resend = new Resend(process.env.RESEND_API_KEY);
+
   // Notify team
   const { error: teamError } = await resend.emails.send({
     from: FROM_ADDRESS,
@@ -93,7 +100,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
 <body style="margin:0;padding:0;background:#0a0d14;font-family:Inter,sans-serif;color:#edf0f5;">
   <div style="max-width:560px;margin:40px auto;padding:0 20px;">
-    <img src="https://critico.live/assets/critico.svg" alt="CritiCo" style="height:32px;margin-bottom:40px;" />
+    <img src="https://www.critico.live/assets/critico-logo-on-dark.png" alt="CritiCo" style="height:32px;margin-bottom:40px;" />
     <h1 style="font-size:28px;font-weight:500;line-height:1.2;margin:0 0 16px;color:#ffffff;">
       Thanks, ${safeName}. We'll be in touch.
     </h1>

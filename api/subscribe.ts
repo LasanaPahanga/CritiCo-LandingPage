@@ -1,7 +1,6 @@
 import { Resend } from "resend";
 import type { IncomingMessage, ServerResponse } from "node:http";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
 
 const TEAM_EMAIL = process.env.TEAM_EMAIL ?? "hello@critico.live";
 const FROM_ADDRESS = "CritiCo <noreply@critico.live>";
@@ -42,6 +41,14 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
     return;
   }
 
+  // Read the key per request, so a missing key answers 503 instead of crashing the function
+  if (!process.env.RESEND_API_KEY) {
+    res.writeHead(503);
+    res.end(JSON.stringify({ error: "Email is not configured yet. Please write to hello@critico.live." }));
+    return;
+  }
+  const resend = new Resend(process.env.RESEND_API_KEY);
+
   // Send welcome email to subscriber
   const { error: welcomeError } = await resend.emails.send({
     from: FROM_ADDRESS,
@@ -53,7 +60,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
 <body style="margin:0;padding:0;background:#0a0d14;font-family:Inter,sans-serif;color:#edf0f5;">
   <div style="max-width:560px;margin:40px auto;padding:0 20px;">
-    <img src="https://critico.live/assets/critico.svg" alt="CritiCo" style="height:32px;margin-bottom:40px;" />
+    <img src="https://www.critico.live/assets/critico-logo-on-dark.png" alt="CritiCo" style="height:32px;margin-bottom:40px;" />
     <h1 style="font-size:28px;font-weight:500;line-height:1.2;margin:0 0 16px;color:#ffffff;">
       You're in. Welcome to the edge.
     </h1>
@@ -61,7 +68,7 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
       You'll be among the first to hear about our insights on bespoke software, AI engineering, and the trends shaping high-growth companies.
     </p>
     <p style="font-size:14px;color:#858b94;margin:0 0 8px;">Got a project in mind right now?</p>
-    <a href="https://critico.live/#ready-to-start"
+    <a href="https://www.critico.live/#ready-to-start"
        style="display:inline-block;padding:12px 24px;background:linear-gradient(90deg,#60a5fa,#a855f7 50%,#ec4899);border-radius:8px;color:#ffffff;text-decoration:none;font-size:13px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;font-family:monospace;">
       Start a Project →
     </a>
